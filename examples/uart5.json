@@ -1,0 +1,7 @@
+{
+  "pins": {"U1": ["USB_DP", "USB_DM", "GND", "NC", "5V", "MCU_RX", "MCU_TX", "V3_LOCAL"]},
+  "parts": [
+    ["C", 100, "5V", "GND"],
+    ["C", 100, "V3_LOCAL", "GND"]
+  ]
+}

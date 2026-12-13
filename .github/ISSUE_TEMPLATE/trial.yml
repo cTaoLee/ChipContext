@@ -1,0 +1,49 @@
+name: 试用反馈或故障报告
+description: 反馈一个器件、手册页、客户端或安装步骤的验证结果
+title: "[试用] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请勿上传工程、私有 PDF、完整聊天记录、密钥或含用户名的本机路径。
+        每条反馈尽量只描述一个问题。验证成功的器件也欢迎记录。
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与环境
+      placeholder: 0.9.0，Windows 11，双击启动，Cursor 或浏览器
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 验证环节
+      options:
+        - 安装或启动
+        - 在线下载或本地导入
+        - 缓存复用
+        - OCR、页码或手册摘录
+        - 引脚、供电或网表检查
+        - MCP 客户端或 EDA 接入
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: document
+    attributes:
+      label: 公开器件编号、型号、封装与 PDF 页码
+      placeholder: C2977777，CH340N，SOP-8，PDF 第 2 页
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤和输入
+      description: 若使用 AI，请附上已脱敏的问题和模型名称。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际结果与预期结果
+      description: 若资料有误，请注明原页的正确内容。若启动失败，请附上脱敏后的报错末几行。
+    validations:
+      required: true

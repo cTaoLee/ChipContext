@@ -1,0 +1,54 @@
+{
+  "C10090": [
+    "SN74HC00DR",
+    "92e5ccb00fe31ac5e53a2db45fc6f034e3bd2c4befbe872b6a4c0e5452530a6a"
+  ],
+  "C6820": [
+    "SN74HC14DR",
+    "a78398a20eae57d04f20d53062342e9a560d5aa6682610cb6ff0af611f853e7b"
+  ],
+  "C61060": [
+    "SN74HC165DR",
+    "95af75773e2db79b497b682c0b30dd7a0b34b1af4917b21a9532fc84355c2229"
+  ],
+  "C2862740": [
+    "TPS7A2033PDBVR",
+    "3b7c1495906b88f48223f21a9bba1aad2f1d90a673fc3394aa6b5b5ece52ff53"
+  ],
+  "C29006": [
+    "TPS60401DBVR",
+    "a6d624b6d9cf907b312ea0a729e39d0e6713ef8b6fd218fd115975fe2dec176e"
+  ],
+  "C7972": [
+    "LMV321IDBVR",
+    "35af4a441cb579f08fccdbab8201caa718798086e40d2bc209e652f4c291a0b0"
+  ],
+  "C5423": [
+    "LM358DR",
+    "db6bc7439396b7d4ca2f70c458db8e6895d474f6c5eb58fac8d96e777a61e111"
+  ],
+  "C87469": [
+    "INA219AIDCNR",
+    "58004eda854d07478e6fc6f4398c114f60a3bcf18d4877471c7c1a306d1fa1cb"
+  ],
+  "C10092": [
+    "SN74HC595DR",
+    "5a6a5aeecc79a2d4bf4e15aae681e0f99cb13b54d6524be253a6844c898eeb0d"
+  ],
+  "C179173": [
+    "W25Q32JVSSIQ",
+    "a835e8ae41ea71e950dac9a54e6c31237fc782f703a2584fc282ccd8e7fa6c5d"
+  ],
+  "C2040": [
+    "RP2040",
+    "8ca7cede0476b9a7dcb4e5f7669e2dc249c55ea6f9782a63cdd0fae228580724"
+  ],
+  "C8734": [
+    "STM32F103C8T6",
+    "0596dd57693c93d214c9cb69186429883c853bad8650926def57c1ed3cdf2e9f"
+  ],
+  "C6186": [
+    "AMS1117-3.3",
+    "189a2651878a87d590b768eaa9b44217a3fdf460352ce6ecaff127221282a3f0"
+  ]
+}

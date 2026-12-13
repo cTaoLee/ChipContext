@@ -1,0 +1,10 @@
+{
+  "pins": {"U1": ["GND", "TIM", "OUT", "VCC", "CTRL", "TIM", "DIS", "VCC"]},
+  "parts": [
+    ["R", 30000, "VCC", "DIS"],
+    ["R", 56000, "DIS", "TIM"],
+    ["C", 10, "TIM", "GND"],
+    ["C", 10, "CTRL", "GND"],
+    ["C", 100, "VCC", "GND"]
+  ]
+}

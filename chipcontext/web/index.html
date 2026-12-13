@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ChipContext · 芯知文档库</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+    <script defer src="/reference.js"></script>
+    <script defer src="/project.js"></script>
+    <script defer src="/connect.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg
+          viewBox="0 0 32 32"
+          width="32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <rect x="6" y="6" width="20" height="20" rx="4" />
+          <path
+            d="M11 2v4m5-4v4m5-4v4M11 26v4m5-4v4m5-4v4M2 11h4m-4 5h4m-4 5h4m20-10h4m-4 5h4m-4 5h4M20 12h-8v8h8"
+          /></svg
+        >ChipContext
+      </div>
+      <span class="sep"></span><b>芯知文档库</b><span class="grow"></span
+      ><span id="state">正在连接</span><button id="aiOpen">AI 接入</button
+      ><button id="boardOpen">EDA 工程</button
+      ><button id="add">＋ 添加文档</button>
+    </header>
+    <main>
+      <aside>
+        <div class="top">
+          <div class="row">
+            <h2>器件手册</h2>
+            <span id="total"></span><span class="grow"></span
+            ><button id="reload" title="刷新清单">↻</button>
+          </div>
+          <input
+            type="search"
+            id="filter"
+            placeholder="搜索型号或编号"
+            aria-label="搜索型号或编号"
+          />
+          <nav id="filters">
+            <button data-key="all" class="on">全部</button
+            ><button data-key="local">本地导入</button
+            ><button data-key="structured">已提取</button
+            ><button data-key="ocr">OCR</button>
+          </nav>
+        </div>
+        <div id="list"></div>
+        <footer id="foot"></footer>
+      </aside>
+      <article id="empty" hidden>
+        <h2>添加第一份器件手册</h2>
+        <p>点击右上角的「添加文档」，输入立创编号，或选择本地 PDF。</p>
+      </article>
+      <section id="reader" hidden>
+        <div class="meta">
+          <div class="row">
+            <h1 id="name"></h1>
+            <span class="grow"></span><button id="check">检查更新</button
+            ><button id="refresh" hidden>更新文档</button>
+          </div>
+          <div id="sub"></div>
+        </div>
+        <div class="tools">
+          <nav id="tabs">
+            <button data-key="page" class="on">原始页面</button
+            ><button data-key="text">文本</button
+            ><button data-key="structure">结构化数据</button
+            ><button data-key="reference">参考电路</button>
+          </nav>
+          <span class="grow"></span><button id="scan">识别本页 OCR</button>
+        </div>
+        <div id="designbar" hidden>
+          <select id="design" aria-label="选择参考电路"></select
+          ><button id="copyBrief">复制 Markdown</button
+          ><button id="saveBrief">下载 .md</button>
+        </div>
+        <div class="bar">
+          <button id="prev" aria-label="上一页">‹</button
+          ><input id="page" aria-label="页码" inputmode="numeric" /><span
+            id="count"
+          ></span
+          ><button id="next" aria-label="下一页">›</button
+          ><button id="zoom" title="放大或适应页面">放大</button
+          ><span class="grow"></span>
+          <form id="find">
+            <input
+              id="query"
+              type="search"
+              placeholder="在文档内查找"
+              aria-label="在文档内查找"
+            /><button>查找</button>
+          </form>
+        </div>
+        <div id="matches" hidden></div>
+        <div id="pane"></div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form id="upload">
+        <div class="row">
+          <h2>添加文档</h2>
+          <span class="grow"></span
+          ><button id="close" type="button" aria-label="关闭">×</button>
+        </div>
+        <nav id="source">
+          <button type="button" data-key="online" class="on">
+            从嘉立创获取</button
+          ><button type="button" data-key="file">导入 PDF</button>
+        </nav>
+        <div id="fields" hidden>
+          <label
+            >本地 PDF 文件<input
+              type="file"
+              id="file"
+              accept="application/pdf" /></label
+          ><label
+            >器件型号<input
+              id="model"
+              placeholder="例如 CH340N"
+              maxlength="120"
+          /></label>
+        </div>
+        <label id="codeLabel">立创编号</label
+        ><input
+          id="code"
+          placeholder="例如 C2977777"
+          maxlength="13"
+          aria-labelledby="codeLabel"
+        />
+        <p id="hint"></p>
+        <button id="submit" class="primary">获取文档</button>
+        <p id="error" role="alert"></p>
+      </form>
+    </dialog>
+    <div id="notice" hidden role="status"></div>
+    <dialog id="boardDialog">
+      <div class="row">
+        <h2>工程器件</h2>
+        <span class="grow"></span
+        ><button id="boardClose" aria-label="关闭工程面板">×</button>
+      </div>
+      <p>
+        只读获取当前原理图。缺少编号时，按芯片型号查询 EDA
+        器件库。下载手册只发送立创编号。
+      </p>
+      <div class="row">
+        <select id="session" aria-label="选择窗口"></select
+        ><button id="discover">刷新窗口</button><button id="sync">同步</button>
+      </div>
+      <div class="row boardSummary">
+        <strong id="boardStats"></strong><span class="grow"></span
+        ><button id="prepare">获取缺失芯片手册</button>
+      </div>
+      <div class="row">
+        <input
+          type="search"
+          id="partFilter"
+          placeholder="搜索位号、型号、编号"
+          aria-label="筛选器件"
+        />
+        <label><input id="chipsOnly" type="checkbox" checked />只看芯片</label
+        ><label
+          ><input id="autoPrepare" type="checkbox" />同步时下载缺失手册</label
+        ><label><input id="poll" type="checkbox" />每 10 秒同步</label>
+      </div>
+      <p id="boardInfo" role="status"></p>
+      <div id="boardDelta"></div>
+      <div id="boardRows"></div>
+    </dialog>
+    <dialog id="aiDialog" aria-labelledby="aiTitle">
+      <div class="row">
+        <h2 id="aiTitle">在 AI 助手中使用芯知</h2>
+        <span class="grow"></span
+        ><button id="aiClose" aria-label="关闭">✕</button>
+      </div>
+      <nav id="aiTabs">
+        <button data-key="setup" class="on">客户端接入</button
+        ><button data-key="task">试用当前手册</button
+        ><button data-key="inspect">器件约束</button
+        ><button data-key="review">网表复核</button>
+      </nav>
+      <div id="aiSetup">
+        <div class="row">
+          <label
+            >客户端<select id="aiClient">
+              <option value="claude">Claude Code</option>
+              <option value="cursor">Cursor</option>
+              <option value="vscode">VS Code · Copilot</option>
+              <option value="vscode-local">VS Code · Local</option>
+              <option value="gemini">Gemini CLI</option>
+              <option value="opencode">OpenCode 2</option>
+              <option value="codex">Codex</option>
+              <option value="generic">通用 MCP</option>
+            </select></label
+          >
+          <label
+            >资料来源<select id="aiSource">
+              <option value="docs">仅文档库</option>
+              <option value="live">文档库 + 嘉立创 EDA</option>
+            </select></label
+          >
+        </div>
+        <p id="aiHint"></p>
+      </div>
+      <form id="aiTask" hidden>
+        <label for="aiQuery" id="aiPart"></label>
+        <div class="row">
+          <input
+            id="aiQuery"
+            required
+            maxlength="500"
+            value="核对引脚和供电条件"
+          /><button type="submit">准备资料</button>
+        </div>
+      </form>
+      <form id="aiInspect" hidden>
+        <strong id="inspectPart"></strong>
+        <label for="inspectPackage">封装（以手册为准）</label>
+        <input
+          id="inspectPackage"
+          placeholder="例如 SOIC-14 或 SOT-23-5"
+          maxlength="36"
+        />
+        <label for="inspectInput">单器件 JSON（留空只提取约束）</label>
+        <textarea
+          id="inspectInput"
+          maxlength="16384"
+          spellcheck="false"
+          placeholder='{"supply_v":3.3} 或填写 pins 和 voltages'
+        ></textarea>
+        <div class="row">
+          <button type="button" id="inspectSample">填入电压示例</button>
+          <button class="primary" type="submit">提取并核对</button>
+        </div>
+      </form>
+      <form id="aiReview" hidden>
+        <label for="reviewProfile">选择与设计一致的模板</label>
+        <select id="reviewProfile">
+          <option value="uart5">5V 直供 · CH340N SOP-8 · C2977777</option>
+          <option value="uart33">
+            3.3V 串口 · CH340N + MCP1700 · C2977777 + C39051
+          </option>
+          <option value="timer5">5V 振荡器 · TI NE555DR · C7593</option>
+          <option value="timer33">3.3V 欠压检查 · TI NE555DR · C7593</option>
+        </select>
+        <div id="timerSettings" hidden>
+          <label
+            >频率 Hz
+            <input
+              id="reviewHz"
+              type="number"
+              min="0.01"
+              max="100000"
+              step="any"
+              value="1000"
+          /></label>
+          <label
+            >高电平 %
+            <input
+              id="reviewHigh"
+              type="number"
+              min="0.01"
+              max="99.99"
+              step="any"
+              value="60"
+          /></label>
+        </div>
+        <p>
+          仅检查本地草稿。按物理脚号填写网络，电容用 nF，电阻用
+          Ω。不会修改工程。
+        </p>
+        <textarea
+          id="reviewInput"
+          required
+          maxlength="16384"
+          aria-label="待检查的 JSON 网表"
+          placeholder='{"pins":{"U1":["USB_DP","USB_DM",…]},"parts":[["C",100,"5V","GND"]]}'
+          spellcheck="false"
+        ></textarea>
+        <div class="row">
+          <button type="button" id="reviewDemo">填入错例</button>
+          <span class="grow"></span>
+          <button type="submit" class="primary">检查网表</button>
+        </div>
+      </form>
+      <div class="row">
+        <strong id="aiFile"></strong><span class="grow"></span
+        ><span role="status" id="aiMsg"></span>
+      </div>
+      <textarea
+        id="aiText"
+        readonly
+        aria-label="预览"
+        spellcheck="false"
+      ></textarea>
+      <div class="row">
+        <button id="aiRule">复制调用规则</button>
+        <button id="copyProposal" hidden>复制修订网表</button
+        ><span class="grow"></span
+        ><button id="aiCopy" class="primary">复制配置</button>
+      </div>
+    </dialog>
+  </body>
+</html>

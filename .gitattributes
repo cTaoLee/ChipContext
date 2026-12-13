@@ -1,0 +1,6 @@
+# Keep the byte fingerprints used by the original 150-question benchmark.
+examples/datasheet-qa.json text eol=crlf
+examples/expanded-*.json text eol=lf
+examples/retrieval-*.json text eol=lf
+*.cmd text eol=crlf
+*.yml text eol=lf

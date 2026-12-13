@@ -1,0 +1,1656 @@
+{
+  "C10090": {
+    "model": "SN74HC00DR",
+    "sha256": "92e5ccb00fe31ac5e53a2db45fc6f034e3bd2c4befbe872b6a4c0e5452530a6a",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For the SN74HC00DR, which pin is VCC?",
+        "answers": [
+          "14",
+          "Pin 14"
+        ],
+        "quote": "VCC 14 20 — Positive Supply"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For the SN74HC00DR, which pin is the channel 1 output (1Y)?",
+        "answers": [
+          "3",
+          "Pin 3"
+        ],
+        "quote": "1Y 3 4 Output Channel 1, Output Y"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum recommended supply voltage for SN74HC00?",
+        "answers": [
+          "6 V",
+          "6V"
+        ],
+        "quote": "VCC Supply voltage 2 5 6 V"
+      },
+      {
+        "page": 4,
+        "category": "other",
+        "question": "At VCC = 4.5 V, what is the maximum input rise and fall time?",
+        "answers": [
+          "500 ns",
+          "500ns"
+        ],
+        "quote": "ttInput transition rise and fall time\nVCC = 2 V 1000\nVCC = 4.5 V 500 ns"
+      },
+      {
+        "page": 9,
+        "category": "layout",
+        "question": "How should unused push-pull CMOS outputs be connected?",
+        "answers": [
+          "Left disconnected",
+          "left disconnected"
+        ],
+        "quote": "Unused push-pull CMOS outputs should be left disconnected."
+      }
+    ]
+  },
+  "C10092": {
+    "model": "SN74HC595DR",
+    "sha256": "5a6a5aeecc79a2d4bf4e15aae681e0f99cb13b54d6524be253a6844c898eeb0d",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the pin number of SER for the 16-pin SOIC package?",
+        "answers": [
+          "14",
+          "Pin 14"
+        ],
+        "quote": "SER 14 18 I SER Input"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "Which pin is the ground pin in the 16-pin SOIC package?",
+        "answers": [
+          "8",
+          "Pin 8"
+        ],
+        "quote": "GND 8 10 — Ground Pin"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the pin number of the output-enable input in the 16-pin SOIC package?",
+        "answers": [
+          "13",
+          "Pin 13"
+        ],
+        "quote": "OE 13 17 I Output Enable"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the recommended maximum supply voltage for SN74HC595?",
+        "answers": [
+          "6 V",
+          "6V"
+        ],
+        "quote": "VCC Supply voltage 2 5 6 2 5 6 V"
+      },
+      {
+        "page": 4,
+        "category": "other",
+        "question": "What is the maximum operating free-air temperature for SN74HC595?",
+        "answers": [
+          "85 °C",
+          "85°C"
+        ],
+        "quote": "TA Operating free-air temperature –55 125 –40 85 °C"
+      }
+    ]
+  },
+  "C14267": {
+    "model": "CH340G",
+    "sha256": "6a6922d3c4de2d4fc9b7fb2c938985d2bbd73cd381813f10e940b492baebb7c0",
+    "questions": [
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "CH340G 的 SOP-16 封装中，VCC 是几号脚？",
+        "answers": [
+          "16"
+        ],
+        "quote": "19 16 7 5 VCC 电源 正电源输入端，需要外接 0.1uF 电源退耦电容"
+      },
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "CH340G 的 SOP-16 封装中，UD+ 是几号脚？",
+        "answers": [
+          "5"
+        ],
+        "quote": "6 5 1 1 UD+ USB 信号 直接连到 USB 总线的 D+数据线，不要串联电阻"
+      },
+      {
+        "page": 3,
+        "category": "application",
+        "question": "CH340G 正常工作时，XI 需要多高频率的外部时钟？",
+        "answers": [
+          "12MHz",
+          "12 MHz"
+        ],
+        "quote": "CH340G/CH340T/CH340R 芯片正常工作时需要外部向 XI 引脚提供 12MHz 的时钟信号。"
+      },
+      {
+        "page": 5,
+        "category": "power",
+        "question": "在 5 V 电气参数表中，CH340G 的最高 VCC 电压是多少？",
+        "answers": [
+          "5.3 V",
+          "5.3V"
+        ],
+        "quote": "VCC 电源电压 V3 引脚仅外接电容，不连 VCC 4.0 5 5.3 V"
+      },
+      {
+        "page": 5,
+        "category": "other",
+        "question": "CH340G 的最高工作环境温度是多少？",
+        "answers": [
+          "85 ℃",
+          "85°C"
+        ],
+        "quote": "TA 工作时的\n环境温度\nCH340G/T/R -40 85 ℃"
+      }
+    ]
+  },
+  "C16581": {
+    "model": "TP4056-42-ESOP8",
+    "sha256": "10cf357f93b118dfc2154080f76f2440516f7b1881821dbbebfaf6b70338e4bf",
+    "questions": [
+      {
+        "page": 4,
+        "category": "other",
+        "question": "What is the order part number for the ESOP8 package variant?",
+        "answers": [
+          "TP4056-42-ESOP8"
+        ],
+        "quote": "ESOP8\nORDER PART NUMBER\nTP4056-42-ESOP8\nPART MARKING"
+      },
+      {
+        "page": 5,
+        "category": "power",
+        "question": "What is the maximum input supply voltage specified for VCC?",
+        "answers": [
+          "8.0 V",
+          "8.0V"
+        ],
+        "quote": "SYMBOL PARAMETER CONDITIONS MIN TYP MAX UNITS\nVCC Input Supply Voltage ● 4.0 5 8.0 V"
+      },
+      {
+        "page": 7,
+        "category": "pinout",
+        "question": "Which pin is the positive input supply voltage pin?",
+        "answers": [
+          "Pin 4",
+          "Vcc (Pin 4)",
+          "4"
+        ],
+        "quote": "Vcc (Pin 4): Positive Input Supply Voltage. \nProvides power to the charger."
+      },
+      {
+        "page": 7,
+        "category": "application",
+        "question": "How is the TEMP pin temperature-sense function disabled?",
+        "answers": [
+          "Grounding the TEMP pin",
+          "Connect TEMP to GND"
+        ],
+        "quote": "The temperature \nsense function can be disabled by grounding \nthe TEMP pin."
+      },
+      {
+        "page": 7,
+        "category": "pinout",
+        "question": "What happens to the CHRG pin while the battery is charging?",
+        "answers": [
+          "CHRG is pulled low",
+          "The CHRG pin is pulled low"
+        ],
+        "quote": "CHRG (Pin7): Charge Status Open Drain \nOutput. When the battery is charging, the\nCHRG pin is pulled low by an internal \nswitch"
+      }
+    ]
+  },
+  "C2838502": {
+    "model": "ESP32-C3-MINI-1-N4",
+    "sha256": "aeff57164f03fed7d326311ea1f7bdeaf60326a94da4706263d8161bdd83878b",
+    "questions": [
+      {
+        "page": 3,
+        "category": "other",
+        "question": "ESP32-C3-MINI-1-N4 的内置芯片版本是什么？",
+        "answers": [
+          "v0.4"
+        ],
+        "quote": "ESP32-C3-MINI-1-N4 (NRND) –40 ∼ 85 v0.4"
+      },
+      {
+        "page": 3,
+        "category": "power",
+        "question": "该模组的工作电压/供电电压范围是多少？",
+        "answers": [
+          "3.0 ~ 3.6 V"
+        ],
+        "quote": "工作条件\n• 工作电压/供电电压：3.0 ~ 3.6 V"
+      },
+      {
+        "page": 32,
+        "category": "power",
+        "question": "EN 管脚 RC 延迟电路通常建议使用多大的电容？",
+        "answers": [
+          "1 uF",
+          "1 µF"
+        ],
+        "quote": "C = 1 µF，但具体数值仍需根据模组电源的上电时序和芯片的上电复位时序进行调整。"
+      },
+      {
+        "page": 32,
+        "category": "layout",
+        "question": "EPAD 焊接到底板时，应连接到什么网络以获得更好的散热特性？",
+        "answers": [
+          "GND"
+        ],
+        "quote": "EPAD 可以不焊接到底板，但是焊接到底板的 GND 可以获得更好的散热特性。"
+      },
+      {
+        "page": 32,
+        "category": "power",
+        "question": "EN 管脚 RC 延迟电路的通常建议电阻值是多少？",
+        "answers": [
+          "10 kΩ",
+          "10 kΩ"
+        ],
+        "quote": "RC 通常建议为 R = 10 kΩ，\nC = 1 µF，但具体数值仍需根据模组电源的上电时序和芯片的上电复位时序进行调整。"
+      }
+    ]
+  },
+  "C2862740": {
+    "model": "TPS7A2033PDBVR",
+    "sha256": "3b7c1495906b88f48223f21a9bba1aad2f1d90a673fc3394aa6b5b5ece52ff53",
+    "questions": [
+      {
+        "page": 4,
+        "category": "pinout",
+        "question": "For TPS7A2033PDBVR in the SOT-23 package, what is the OUT pin number?",
+        "answers": [
+          "5",
+          "Pin 5"
+        ],
+        "quote": "OUT 1 5 O\nRegulated output voltage. A low equivalent series resistance (ESR) capacitor"
+      },
+      {
+        "page": 4,
+        "category": "pinout",
+        "question": "For TPS7A2033PDBVR in the SOT-23 package, what is pin 4?",
+        "answers": [
+          "N/C",
+          "No internal electrical connection"
+        ],
+        "quote": "N/C — 4 — No internal electrical connection."
+      },
+      {
+        "page": 5,
+        "category": "power",
+        "question": "What is the maximum recommended input supply voltage?",
+        "answers": [
+          "6.0 V"
+        ],
+        "quote": "VIN Input supply voltage 1.6 6.0 V"
+      },
+      {
+        "page": 5,
+        "category": "power",
+        "question": "What is the maximum recommended output current?",
+        "answers": [
+          "300 mA"
+        ],
+        "quote": "IOUT Output current 0 300 mA"
+      },
+      {
+        "page": 30,
+        "category": "application",
+        "question": "What minimum input and output capacitor value is shown in the typical application?",
+        "answers": [
+          "1.0 µF"
+        ],
+        "quote": "TPS7A20\nVIN\nVEN\nGND\nVOUT OUTPUT\n1.0 µF\nINPUT\nENABLE\nGND\nSVA-30180501\n1.0 µF"
+      }
+    ]
+  },
+  "C29006": {
+    "model": "TPS60401DBVR",
+    "sha256": "a6d624b6d9cf907b312ea0a729e39d0e6713ef8b6fd218fd115975fe2dec176e",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the pin number of the OUT power output?",
+        "answers": [
+          "1",
+          "Pin 1"
+        ],
+        "quote": "OUT 1 O Power output with VO = -VI\n Bypass OUT to GND with the output filter capacitor CO."
+      },
+      {
+        "page": 3,
+        "category": "other",
+        "question": "What is the fixed switching frequency of TPS60401DBV?",
+        "answers": [
+          "20 kHz"
+        ],
+        "quote": "TPS60401DBV PFLI 10 Fixed frequency 20 kHz"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum recommended input voltage range limit, VI?",
+        "answers": [
+          "5.25 V"
+        ],
+        "quote": "Input voltage range, VI\n1.8 5.25 V"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum recommended output current at OUT, IO?",
+        "answers": [
+          "60 mA"
+        ],
+        "quote": "Output current range at OUT, IO\n60 mA"
+      },
+      {
+        "page": 13,
+        "category": "application",
+        "question": "What is the minimum recommended output capacitor value?",
+        "answers": [
+          "1 µF",
+          "1 uF"
+        ],
+        "quote": "It is recommended that the output capacitors has a minimum value of 1 µF. With flying capacitors\nlower than 1 µF, the maximum output power decreases."
+      }
+    ]
+  },
+  "C2977777": {
+    "model": "CH340N",
+    "sha256": "6a6922d3c4de2d4fc9b7fb2c938985d2bbd73cd381813f10e940b492baebb7c0",
+    "questions": [
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "CH340N 的 SOP-8 封装中，UD+ 是几号脚？",
+        "answers": [
+          "1",
+          "Pin 1"
+        ],
+        "quote": "6 5 1 1 UD+ USB 信号 直接连到 USB 总线的 D+数据线，不要串联电阻"
+      },
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "CH340N 的 SOP-8 封装中，TXD 是几号脚？",
+        "answers": [
+          "6",
+          "Pin 6"
+        ],
+        "quote": "3 2 8 6 TXD 输出 串行数据输出(CH340R 型号为反相输出) "
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "CH340N 的 VCC 管脚需要多大的电源退耦电容？",
+        "answers": [
+          "0.1uF",
+          "0.1 µF"
+        ],
+        "quote": "19 16 7 5 VCC 电源 正电源输入端，需要外接 0.1uF 电源退耦电容"
+      },
+      {
+        "page": 5,
+        "category": "power",
+        "question": "在 5 V 电气参数表中，CH340N 的最大工作总电源电流是多少？",
+        "answers": [
+          "20 mA",
+          "20mA"
+        ],
+        "quote": "ICC 工作时\n总电源电流\nCH340G/C/N/K/E/X/T/R 7 20 mA "
+      },
+      {
+        "page": 8,
+        "category": "application",
+        "question": "统一供电单片机应用中，选用 CH340N 时可以省略哪些图中元件？",
+        "answers": [
+          "X6、C17 和 C18",
+          "X6、C17、C18",
+          "X6, C17, C18",
+          "X6、C17及C18"
+        ],
+        "quote": "CH340 没有使用到的信号线都可以悬空。对于 CH340C/N/K/E/X/B 芯片，无需 X6 和 C17 及 C18。"
+      }
+    ]
+  },
+  "C5120976": {
+    "model": "TP2261-TR",
+    "sha256": "2e32a162c52901faa2fe6f2ec12c99f55e45bfa6df4d5ab792af2271cc03b667",
+    "questions": [
+      {
+        "page": 1,
+        "category": "pinout",
+        "question": "For TP2261-TR, what package is used?",
+        "answers": [
+          "5-Pin SOT23"
+        ],
+        "quote": "TP2261\n5-Pin SOT23\n-T Suffixes"
+      },
+      {
+        "page": 1,
+        "category": "pinout",
+        "question": "On the TP2261 5-pin SOT23, which pin is the output?",
+        "answers": [
+          "1",
+          "Pin 1"
+        ],
+        "quote": "4\n5\n3\n2\nOut 1\n+ In - In\n﹣Vs\n﹢Vs"
+      },
+      {
+        "page": 3,
+        "category": "other",
+        "question": "What is the operating temperature range of TP2261-TR?",
+        "answers": [
+          "-40 to 125°C",
+          "–40 to 125°C"
+        ],
+        "quote": "TP2261-TR -40 to 125°C 5-Pin SOT23 226XX Note 1 3 Tape and Reel, 3000"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum junction temperature rating?",
+        "answers": [
+          "150°C"
+        ],
+        "quote": "Output Short-Circuit Duration Note 3 Infinite\nMaximum Junction Temperature 150°C\nOperating Temperature Range –40 to 125°C"
+      },
+      {
+        "page": 5,
+        "category": "power",
+        "question": "What is the maximum TP2261 quiescent current per amplifier at VS = 30V and 25°C?",
+        "answers": [
+          "1500 μA"
+        ],
+        "quote": "IQ Quiescent Current per Amplifier VS = 30V, TP2261 1000 1500 μA"
+      }
+    ]
+  },
+  "C5423": {
+    "model": "LM358DR",
+    "sha256": "db6bc7439396b7d4ca2f70c458db8e6895d474f6c5eb58fac8d96e777a61e111",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the pin number of OUT1 in the SOIC package?",
+        "answers": [
+          "1",
+          "Pin 1"
+        ],
+        "quote": "OUT1 2 1 O 输出"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "Which SOIC pin is the positive supply V+?",
+        "answers": [
+          "8",
+          "Pin 8"
+        ],
+        "quote": "V+ 20 8 — 正（最高）电源"
+      },
+      {
+        "page": 30,
+        "category": "application",
+        "question": "What resistor value is used for RI in the typical inverting amplifier example?",
+        "answers": [
+          "10 kΩ",
+          "10kΩ"
+        ],
+        "quote": "此示例使用的 RI 为 10kΩ，这意\n味着对 RF 使用 36kΩ。"
+      },
+      {
+        "page": 30,
+        "category": "application",
+        "question": "What feedback resistor value RF is used in the typical inverting amplifier example?",
+        "answers": [
+          "36 kΩ",
+          "36kΩ"
+        ],
+        "quote": "此示例使用的 RI 为 10kΩ，这意\n味着对 RF 使用 36kΩ。"
+      },
+      {
+        "page": 30,
+        "category": "application",
+        "question": "What supply voltage is stated as sufficient for the typical application?",
+        "answers": [
+          "±12 V",
+          "±12V"
+        ],
+        "quote": "将电源设置\n在 ±12V 就足以满足此应用的要求。"
+      }
+    ]
+  },
+  "C61060": {
+    "model": "SN74HC165DR",
+    "sha256": "95af75773e2db79b497b682c0b30dd7a0b34b1af4917b21a9532fc84355c2229",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the pin number of VCC for the SN74HC165DR (D package)?",
+        "answers": [
+          "16",
+          "Pin 16"
+        ],
+        "quote": "VCC 16 20 — Power Pin"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the pin number of the serial input SER for the SN74HC165DR?",
+        "answers": [
+          "10",
+          "Pin 10"
+        ],
+        "quote": "SER 10 13 I Serial Input"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the pin number of the serial output QH for the SN74HC165DR?",
+        "answers": [
+          "9",
+          "Pin 9"
+        ],
+        "quote": "QH 9 12 O Serial Output"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the recommended maximum supply voltage for SN74HC165DR?",
+        "answers": [
+          "6 V",
+          "6V"
+        ],
+        "quote": "VCC Supply voltage 2 5 6 V"
+      },
+      {
+        "page": 14,
+        "category": "application",
+        "question": "Which output should be connected to SER when cascading SN74HC165 devices?",
+        "answers": [
+          "QH"
+        ],
+        "quote": "by connecting output of the cascaded shift register QH to serial input SER of the SNx4HC165 and so on."
+      }
+    ]
+  },
+  "C6203": {
+    "model": "AT24C02C-SSHM-T",
+    "sha256": "354e804e869397e1832c9eeed8cb14dcdc65848433beb96f83b96a39f89964e5",
+    "questions": [
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "For the 8-lead SOIC package, which pin is VCC?",
+        "answers": [
+          "8",
+          "Pin 8"
+        ],
+        "quote": "1\n2\n3\n4\n8\n7\n6\n5\nA0\nA1\nA2\nGND\nVCC\nWP\nSCL\nSDA\n8-lead SOIC"
+      },
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "For the 8-lead SOIC package, which pin is SDA?",
+        "answers": [
+          "5",
+          "Pin 5"
+        ],
+        "quote": "1\n2\n3\n4\n8\n7\n6\n5\nA0\nA1\nA2\nGND\nVCC\nWP\nSCL\nSDA\n8-lead SOIC"
+      },
+      {
+        "page": 3,
+        "category": "application",
+        "question": "What connection enables normal read/write operations on WP?",
+        "answers": [
+          "GND",
+          "ground"
+        ],
+        "quote": "The Write Protect pin allows normal read/write operations when connected to ground (GND)."
+      },
+      {
+        "page": 3,
+        "category": "application",
+        "question": "When WP is at VCC, what portion of the AT24C02C array is protected?",
+        "answers": [
+          "Full (2K) Array",
+          "Full 2K Array"
+        ],
+        "quote": "WP Pin\nStatus\nPart of the Array Protected\nAtmel AT24C01C and AT24C02C\nAt VCC Full (2K) Array"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum supply current during a 400 kHz write at VCC = 5.0 V?",
+        "answers": [
+          "3.0 mA",
+          "3.0mA"
+        ],
+        "quote": "ICC2 Supply Current VCC = 5.0V Write at 400kHz 2.0 3.0 mA"
+      }
+    ]
+  },
+  "C6820": {
+    "model": "SN74HC14DR",
+    "sha256": "a78398a20eae57d04f20d53062342e9a560d5aa6682610cb6ff0af611f853e7b",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For the DR (SOIC) package, which pin is VCC?",
+        "answers": [
+          "14",
+          "Pin 14"
+        ],
+        "quote": "VCC 14 20 — Positive Supply"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For the DR (SOIC) package, which pin is channel 6 input 6A?",
+        "answers": [
+          "13",
+          "Pin 13"
+        ],
+        "quote": "6A 13 19 Input Channel 6, Input A"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the recommended maximum supply voltage for SN74HC14?",
+        "answers": [
+          "6 V",
+          "6V"
+        ],
+        "quote": "VCC Supply voltage 2 5 6 V"
+      },
+      {
+        "page": 4,
+        "category": "other",
+        "question": "What is the absolute maximum continuous output current?",
+        "answers": [
+          "±25 mA",
+          "±25mA"
+        ],
+        "quote": "IO Continuous output current VO = 0 to VCC ±25 mA"
+      },
+      {
+        "page": 11,
+        "category": "application",
+        "question": "How should unused inputs be terminated?",
+        "answers": [
+          "At VCC or GND",
+          "VCC or GND"
+        ],
+        "quote": "Unused inputs must be terminated at VCC or\nGND."
+      }
+    ]
+  },
+  "C695838": {
+    "model": "NE555DR",
+    "sha256": "29b2fc3e0cffd4c5d4983a1ad3695ff48c62960cd87b94f3fd743f7dc0d06ebd",
+    "questions": [
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "Which pin is the OUT pin on the NE555DR?",
+        "answers": [
+          "3",
+          "Pin 3"
+        ],
+        "quote": "GND\nTRIG\nOUT\nRESET\n1\n2\n3\n4"
+      },
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "What package is specified for the NE555DR?",
+        "answers": [
+          "DR (SOP-8)"
+        ],
+        "quote": "Device Model\nNE555\nSA555\nWorking Temperature\nTA=0°C to 70°C\nTA=-40°C to 85°C\nPackage\nDR (SOP-8)"
+      },
+      {
+        "page": 15,
+        "category": "application",
+        "question": "For the missing-pulse detector, what condition must RA × C satisfy?",
+        "answers": [
+          "RA× C > [maximum normal input high time]",
+          "RA × C > [maximum normal input high time]"
+        ],
+        "quote": "Detailed Design Procedure\nChoose RA and C so that RA× C > [maximum normal input high time]. RL improves VOH, but it is not required for TTL \ncompatibility."
+      },
+      {
+        "page": 1,
+        "category": "other",
+        "question": "How many external resistors control frequency and duty cycle in a-stable mode?",
+        "answers": [
+          "two",
+          "two external resistors",
+          "2"
+        ],
+        "quote": "controlled independently with two external resistors\nand a single external capacitor."
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the input supply voltage range for the NE555?",
+        "answers": [
+          "4.5V to 16V",
+          "4.5V–16V",
+          "4.5 V and 16 V"
+        ],
+        "quote": "Input supply voltage, 4.5V to 16V.(SA555 maximum is 18V)"
+      }
+    ]
+  },
+  "C724040": {
+    "model": "STM32G030F6P6",
+    "sha256": "bd4d70f72b2e82c5965a2b92ef3b9c96ad48c0ecdf195cf900d14cd47bff09f5",
+    "questions": [
+      {
+        "page": 1,
+        "category": "power",
+        "question": "What is the specified voltage range for STM32G030F6P6?",
+        "answers": [
+          "2.0 V to 3.6 V",
+          "2.0-3.6V"
+        ],
+        "quote": "– Voltage range: 2.0 V to 3.6 V"
+      },
+      {
+        "page": 1,
+        "category": "other",
+        "question": "What is the maximum CPU frequency?",
+        "answers": [
+          "64 MHz"
+        ],
+        "quote": "frequency up to 64 MHz"
+      },
+      {
+        "page": 40,
+        "category": "power",
+        "question": "What is the maximum absolute external VDD supply voltage?",
+        "answers": [
+          "4.0 V"
+        ],
+        "quote": "VDD External supply voltage - 0.3 4.0\nV"
+      },
+      {
+        "page": 40,
+        "category": "pinout",
+        "question": "What must be disabled to sustain an input voltage higher than 4 V?",
+        "answers": [
+          "internal pull-up/pull-down resistors",
+          "The internal pull-up/pull-down resistors"
+        ],
+        "quote": "2. To sustain a voltage higher than 4 V the internal pull-up/pull-down resistors must be disabled."
+      },
+      {
+        "page": 53,
+        "category": "layout",
+        "question": "Where should the resonator and load capacitors be placed?",
+        "answers": [
+          "as close as possible to the oscillator pins"
+        ],
+        "quote": "In the application, the \nresonator and the load capacitors have to be placed as close as possible to the oscillator \npins in order to minimize output distortion and startup stabilization time."
+      }
+    ]
+  },
+  "C7377": {
+    "model": "MCP6002T-I/SN",
+    "sha256": "a9b33cface59f4cdd12f6b3a17617237297a8f5d5c543457776861e644342384",
+    "questions": [
+      {
+        "page": 11,
+        "category": "pinout",
+        "question": "For the MCP6002 in 8-lead MSOP, PDIP, or SOIC, which pin is VDD?",
+        "answers": [
+          "8",
+          "Pin 8"
+        ],
+        "quote": "5 2 5 884 VDD Positive Power Supply"
+      },
+      {
+        "page": 11,
+        "category": "pinout",
+        "question": "For the MCP6002 in 8-lead MSOP, PDIP, or SOIC, which pin is VOUTB?",
+        "answers": [
+          "7",
+          "Pin 7"
+        ],
+        "quote": "— — — 777 VOUTB Analog Output (Op Amp B)"
+      },
+      {
+        "page": 3,
+        "category": "other",
+        "question": "What is the maximum quiescent current per amplifier at IO = 0, VDD = 5.5V, and VCM = 5V?",
+        "answers": [
+          "170 µA",
+          "170uA"
+        ],
+        "quote": "Quiescent Current per Amplifier IQ 50 100 170 µA IO = 0, VDD = 5.5V, VCM = 5V"
+      },
+      {
+        "page": 3,
+        "category": "other",
+        "question": "What is the maximum input offset voltage when VCM = VSS?",
+        "answers": [
+          "+4.5 mV",
+          "4.5 mV"
+        ],
+        "quote": "Input Offset Voltage VOS -4.5 — +4.5 mV VCM = VSS (Note 1)"
+      },
+      {
+        "page": 11,
+        "category": "layout",
+        "question": "What decoupling component does the datasheet state VDD needs?",
+        "answers": [
+          "bypass capacitors"
+        ],
+        "quote": "VDD will\nneed bypass capacitors."
+      }
+    ]
+  },
+  "C7512": {
+    "model": "ULN2003ADR",
+    "sha256": "39b0ccf7f6615f977b339a04f179fbebd0a8a88df95101f5ae34e74544f9ecc2",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For ULN2003ADR, which pin is the common emitter E?",
+        "answers": [
+          "8",
+          "Pin 8"
+        ],
+        "quote": "E 8 — 所有通道共享的共发射极（通常与地面相连）"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For ULN2003ADR, which pin is the COM node?",
+        "answers": [
+          "9",
+          "Pin 9"
+        ],
+        "quote": "COM 9 — 反激二极管的共阴极节点（用于感性负载）"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For ULN2003ADR, what is the pin number of collector output 1C?",
+        "answers": [
+          "16",
+          "Pin 16"
+        ],
+        "quote": "1C 16\nO 通道 1 至 7 达林顿集电极输出"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum recommended collector-emitter voltage for the non-V-suffix ULN2003ADR?",
+        "answers": [
+          "50 V",
+          "50V"
+        ],
+        "quote": "VCC 集电极 - 发射极电压（非 V 后缀的器件） 0 50 V"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the recommended maximum junction temperature for ULN2003ADR?",
+        "answers": [
+          "125 °C",
+          "125°C"
+        ],
+        "quote": "TJ 结温 -40 125 °C"
+      }
+    ]
+  },
+  "C84681": {
+    "model": "CH340C",
+    "sha256": "6a6922d3c4de2d4fc9b7fb2c938985d2bbd73cd381813f10e940b492baebb7c0",
+    "questions": [
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "CH340C 的 SOP-16 封装中，VCC 是几号脚？",
+        "answers": [
+          "16"
+        ],
+        "quote": "SSOP20\n引脚号\nSOP16\n引脚号\nESSOP10\n引脚号\nSOP8\n引脚号\n引脚\n名称 类型 引脚说明 (括号中说明仅针对 CH340R 型号) \n19 16 7 5 VCC 电源 正电源输入端，需要外接 0.1uF 电源退耦电容"
+      },
+      {
+        "page": 2,
+        "category": "pinout",
+        "question": "CH340C 的 SOP-16 封装中，8 号脚是什么信号？",
+        "answers": [
+          "OUT#"
+        ],
+        "quote": "10 8 无 无\nXO 输出 CH340T/R/G：晶体振荡的输出端，\n需外接 12MHz 晶体及振荡电容\nOUT# 输出 CH340C：MODEM 通用输出信号，软件定义，\n低有效。部分批次 CH340C 可选切换为第二 DTR#"
+      },
+      {
+        "page": 3,
+        "category": "application",
+        "question": "CH340C 是否需要外部晶体和电容？",
+        "answers": [
+          "无需外部晶体及电容",
+          "No"
+        ],
+        "quote": "CH340C/N/K/E/X/B 芯片都已内置时钟发生器，无需外部晶体及电容。"
+      },
+      {
+        "page": 3,
+        "category": "power",
+        "question": "CH340C 在 5 V 供电时，V3 所接的外部电容是多少？",
+        "answers": [
+          "0.1uF",
+          "0.1 µF"
+        ],
+        "quote": "当使用 5V 工作电压时，CH340 芯片的 VCC 引脚\n输入外部 5V 电源，并且 V3 引脚应该外接容量为 0.1uF 的电源退耦电容。"
+      },
+      {
+        "page": 5,
+        "category": "other",
+        "question": "在 5 V 电气参数表中，CH340C 的 USB 挂起最大总电源电流是多少？",
+        "answers": [
+          "0.15 mA"
+        ],
+        "quote": "ISLP \nUSB 挂起时的\n总电源电流\nCH340G/K/T/R/B 0.09 0.2 mA \nCH340C/N/E/X 0.05 0.15 mA"
+      }
+    ]
+  },
+  "C11334": {
+    "model": "REF3025AIDBZR",
+    "sha256": "71c2732f824439ab82a323975a167d637ff1f03c3eaf0b9b974c0d5829ac4d0a",
+    "questions": [
+      {
+        "page": 2,
+        "category": "other",
+        "question": "What is the nominal output voltage of REF3025AIDBZR?",
+        "answers": [
+          "2.5V",
+          "2.5 V"
+        ],
+        "quote": "REF3025AIDBZR REF3025EAIDBZR 2.5V"
+      },
+      {
+        "page": 2,
+        "category": "other",
+        "question": "What is the maximum temperature drift for REF30 over –40°C to +125°C?",
+        "answers": [
+          "75 ppm/°C",
+          "75ppm/°C"
+        ],
+        "quote": "REF30 ±0.2 75 (–40°C to +125°C),\n65 (–40°C to +125°C),\n50 (0°C to 70°C)\n42"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "Which pin is the input supply voltage pin?",
+        "answers": [
+          "Pin 1",
+          "1"
+        ],
+        "quote": "1 IN Input Input supply voltage"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum recommended input voltage for REF30xx?",
+        "answers": [
+          "5.5 V",
+          "5.5V"
+        ],
+        "quote": "VIN Input voltage(2) VOUT + 0.05(1) 5.5 V"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the maximum recommended load current for REF30xx?",
+        "answers": [
+          "25 mA",
+          "25mA"
+        ],
+        "quote": "ILOAD Load current(2) 25 mA"
+      }
+    ]
+  },
+  "C3014307": {
+    "model": "LM317T",
+    "sha256": "9146c65a7f5fa92080d7cf7c472ca9092221cc84dedde352d63209173292a354",
+    "questions": [
+      {
+        "page": 1,
+        "category": "pinout",
+        "question": "For the TO-220 package, which pin is the output?",
+        "answers": [
+          "2",
+          "Pin 2"
+        ],
+        "quote": "Pin Symbol Description\n1\n2\n3\nA\nO\nI\nAdj\nOutput\nInput\nTO-220 TO-252 SOT-223"
+      },
+      {
+        "page": 1,
+        "category": "pinout",
+        "question": "What is the input pin number for the TO-220 package?",
+        "answers": [
+          "3",
+          "Pin 3"
+        ],
+        "quote": "Pin Symbol Description\n1\n2\n3\nA\nO\nI\nAdj\nOutput\nInput\nTO-220 TO-252 SOT-223"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the maximum lead temperature rating?",
+        "answers": [
+          "230 °C",
+          "230°C"
+        ],
+        "quote": "VI-VO\nTLEAD\nPD\nTJ\nTSTG\nΔVO/ΔT\nTOP\n40\n230\nInternally limited\n2\n1\n125\n-55 to 125\n±0.02\n-40 to 105\nV\n°C"
+      },
+      {
+        "page": 3,
+        "category": "other",
+        "question": "What is the reference voltage typical value?",
+        "answers": [
+          "1.25 V",
+          "1.25V"
+        ],
+        "quote": "Rline\nRload\nΔIADJ\nVREF\nIL(MIN)\nIO(MAX)\nRR\nST\n0.01\n0.02\n18\n0.4\n40\n0.8\n46\n0.7\n2.2\n0.3\n0.003\n60\n75\n25.2\n2\n1.25\n3.5"
+      },
+      {
+        "page": 4,
+        "category": "application",
+        "question": "What input capacitor value is shown in the typical application?",
+        "answers": [
+          "0.1 µF",
+          "0.1µF"
+        ],
+        "quote": "VO=1.25V(1+R2/R1)+Iadj R2\ninput\nOUTPUT\nCO\n1µF\nCI\n0.1µF\nR1\nR2\nLM317\nIadj\nVadj\nVI VO"
+      }
+    ]
+  },
+  "C39051": {
+    "model": "MCP1700T-3302E/TT",
+    "sha256": "9fdcf07713347004d159dca6cc58a6337275af6b32d15669e6ea217c7be711ff",
+    "questions": [
+      {
+        "page": 3,
+        "category": "power",
+        "question": "What is the maximum input operating voltage?",
+        "answers": [
+          "6.0 V",
+          "6.0V"
+        ],
+        "quote": "Input Operating \nVoltage\nVIN 2.3 — 6.0 V Note 1"
+      },
+      {
+        "page": 3,
+        "category": "other",
+        "question": "What is the typical quiescent current at IL = 0 mA and VIN = VR + 1 V?",
+        "answers": [
+          "1.6 µA",
+          "1.6uA"
+        ],
+        "quote": "Input Quiescent \nCurrent\nIq — 1.6 4 µA IL = 0 mA, VIN =VR + 1V"
+      },
+      {
+        "page": 3,
+        "category": "power",
+        "question": "What is the typical dropout voltage for VR > 2.5 V at IL = 250 mA?",
+        "answers": [
+          "178 mV",
+          "178mV"
+        ],
+        "quote": "Dropout Voltage\nVR  2.5V\nVIN -VOUT — 178 350 mV IL = 250 mA, (Note 1, Note 5)"
+      },
+      {
+        "page": 10,
+        "category": "application",
+        "question": "What output capacitor value is stated to ensure stable LDO operation for most applications?",
+        "answers": [
+          "1 µF",
+          "1uF"
+        ],
+        "quote": "For most\napplications, 1 µF of capacitance will ensure stable\noperation of the LDO circuit."
+      },
+      {
+        "page": 10,
+        "category": "layout",
+        "question": "Where should the positive side of the output capacitor be physically located?",
+        "answers": [
+          "As close to the LDO VOUT pin as is practical"
+        ],
+        "quote": "The positive\nside of the output capacitor should be physically\nlocated as close to the LDO VOUT pin as is practical."
+      }
+    ]
+  },
+  "C50144": {
+    "model": "TPA3116D2DADR",
+    "sha256": "183aba8d826b4aa66c2f580fd3b50668d5606948d6b6fb337584007283b50d66",
+    "questions": [
+      {
+        "page": 4,
+        "category": "pinout",
+        "question": "What capacitor value is required from BSNL to OUTNL?",
+        "answers": [
+          "220 nF"
+        ],
+        "quote": "20 BSNL BST Boot strap for negative left channel output, connect to 220 nF X5R, or better ceramic cap to OUTNL"
+      },
+      {
+        "page": 4,
+        "category": "pinout",
+        "question": "Which pin provides the positive left-channel output?",
+        "answers": [
+          "23",
+          "OUTPL (pin 23)",
+          "Pin 23"
+        ],
+        "quote": "23 OUTPL PO Positive left channel output"
+      },
+      {
+        "page": 5,
+        "category": "power",
+        "question": "What is the recommended maximum PVCC/AVCC supply voltage?",
+        "answers": [
+          "26 V"
+        ],
+        "quote": "VCC Supply voltage PVCC, AVCC 4.5 26 V"
+      },
+      {
+        "page": 5,
+        "category": "other",
+        "question": "What is the maximum recommended low-level input voltage for MUTE?",
+        "answers": [
+          "0.8 V"
+        ],
+        "quote": "VIL\nLow-level input\nvoltage AM0, AM1, AM2, MUTE, SDZ, SYNC, MODSEL 0.8 V"
+      },
+      {
+        "page": 16,
+        "category": "application",
+        "question": "What minimum voltage rating is required for each bootstrap capacitor?",
+        "answers": [
+          "16 V"
+        ],
+        "quote": "A 220 nF ceramic capacitor of quality X5R or better, rated for at\nleast 16 V, must be connected from each output to its corresponding bootstrap input."
+      }
+    ]
+  },
+  "C578649": {
+    "model": "AD8221ARMZ",
+    "sha256": "a79ae136f7e73b93a62b49da832f97b571392675650a872caf8c9d9e60b003ac",
+    "questions": [
+      {
+        "page": 1,
+        "category": "other",
+        "question": "What is the maximum input voltage noise at 1 kHz?",
+        "answers": [
+          "8 nV/√Hz",
+          "8nV/√Hz"
+        ],
+        "quote": "输入电压噪声：8nV/√Hz(最大值，1kHz)"
+      },
+      {
+        "page": 1,
+        "category": "other",
+        "question": "What is the maximum 0.1 Hz to 10 Hz input noise?",
+        "answers": [
+          "0.25 μV p-p",
+          "0.25μV峰峰值"
+        ],
+        "quote": "0.25μV峰峰值输入噪声(0.1Hz至10Hz)"
+      },
+      {
+        "page": 1,
+        "category": "other",
+        "question": "What is the minimum CMRR at 10 kHz and G = 1?",
+        "answers": [
+          "80 dB",
+          "80dB"
+        ],
+        "quote": "CMRR：80dB(最小值，10kHz，G=1)"
+      },
+      {
+        "page": 1,
+        "category": "other",
+        "question": "What is the -3 dB bandwidth at G = 1?",
+        "answers": [
+          "825 kHz",
+          "825kHz"
+        ],
+        "quote": "-3 dB带宽：825kHz(G=1)"
+      },
+      {
+        "page": 1,
+        "category": "application",
+        "question": "What gain range can be set with one external resistor?",
+        "answers": [
+          "1 to 1000",
+          "1至1000"
+        ],
+        "quote": "增益通过1个外部电阻设置(增益范围：1至1000)"
+      }
+    ],
+    "ocr": {
+      "1": "86393f337d3878daec907b8e30ba2d4815040f013f8cc8e65d02ebc33e0420e8"
+    }
+  },
+  "C6067465": {
+    "model": "AMS1117-3.3",
+    "sha256": "b01a230e2b0d4e3c5f91daeb6041684d64571938ee553d3e240388789cacea54",
+    "questions": [
+      {
+        "page": 1,
+        "category": "power",
+        "question": "What is the absolute maximum input voltage for AMS1117-3.3?",
+        "answers": [
+          "18 V",
+          "18V"
+        ],
+        "quote": "VIN Input Voltage 18 V"
+      },
+      {
+        "page": 1,
+        "category": "power",
+        "question": "What is the maximum power dissipation for the SOT-223 package?",
+        "answers": [
+          "600 mW",
+          "600mW"
+        ],
+        "quote": "PD Maximum Power Dissipation (SOT-223) 600 mW"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the typical output voltage of AMS1117-3.3?",
+        "answers": [
+          "3.30 V",
+          "3.30V"
+        ],
+        "quote": "AMS1117-3.3 \nAMS1117-5.0 \n1.176 \n1.470 \n1.764 \n2.450 \n3.234 \n4.90 \n1.20 \n1.50 \n1.80 \n2.50 \n3.30 \n5.0"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the maximum dropout voltage at 1 A?",
+        "answers": [
+          "1.40 V",
+          "1.40V"
+        ],
+        "quote": "Dropout voltage VREF= 1%,IOUT=1A 1.30 1.40 V"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the maximum load regulation?",
+        "answers": [
+          "0.50 %",
+          "0.50%"
+        ],
+        "quote": "Load regulation1,2 \n(VIN-VOUT) = 2V, \n10mA≤ IOUT≤1A\n0.20 0.50 %"
+      }
+    ]
+  },
+  "C67470": {
+    "model": "LM393DR",
+    "sha256": "62467d4bdaf44df9da242f745dbb82935e913dc581b7f2d603c95f2395580818",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For LM393DR, which pin is the positive supply (VCC)?",
+        "answers": [
+          "8",
+          "Pin 8"
+        ],
+        "quote": "VCC 8 8 — 正电源"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For LM393DR, which pin is comparator 1 output (1OUT)?",
+        "answers": [
+          "1",
+          "Pin 1"
+        ],
+        "quote": "1OUT 1 1 输出 比较器 1 的输出引脚"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For LM393DR, which pin is the negative input of comparator 2?",
+        "answers": [
+          "6",
+          "Pin 6"
+        ],
+        "quote": "2IN- 6 6 输入 比较器 2 的负输入引脚"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the recommended maximum supply voltage for the non-V-suffix LM393?",
+        "answers": [
+          "30 V",
+          "30V"
+        ],
+        "quote": "电源电压，VS = (V+) – (V–)\n非 V 后缀器件 2 30"
+      },
+      {
+        "page": 18,
+        "category": "application",
+        "question": "What load capacitance CL is used in the typical application design parameters?",
+        "answers": [
+          "15 pF",
+          "15pF"
+        ],
+        "quote": "负载电容 (CL) 15pF"
+      }
+    ]
+  },
+  "C87469": {
+    "model": "INA219AIDCNR",
+    "sha256": "58004eda854d07478e6fc6f4398c114f60a3bcf18d4877471c7c1a306d1fa1cb",
+    "questions": [
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "For the DCN (SOT-23) package, which pin number is IN+?",
+        "answers": [
+          "1",
+          "Pin 1"
+        ],
+        "quote": "NAME SOT-23 SOIC\nAnalog IN+ 1 8 Positive differential shunt voltage."
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "Which pin is the serial bus clock line?",
+        "answers": [
+          "SCL"
+        ],
+        "quote": "Digital SCL 5 4 Serial bus clock line Input"
+      },
+      {
+        "page": 3,
+        "category": "pinout",
+        "question": "What is the SOT-23 pin number for SDA?",
+        "answers": [
+          "6",
+          "Pin 6"
+        ],
+        "quote": "Digital SDA 6 3 Serial bus data line I/O"
+      },
+      {
+        "page": 4,
+        "category": "power",
+        "question": "What is the recommended nominal supply voltage VS?",
+        "answers": [
+          "3.3 V"
+        ],
+        "quote": "VCM 12 V\nV S 3.3 V\nTA –25 85 ºC"
+      },
+      {
+        "page": 4,
+        "category": "other",
+        "question": "What is the maximum absolute differential voltage between VIN+ and VIN−?",
+        "answers": [
+          "26 V"
+        ],
+        "quote": "Differential (VIN+ – VIN–)\n(2) Analog Inputs –26 26 V"
+      }
+    ]
+  },
+  "C19738": {
+    "model": "MAX485ESA+T",
+    "sha256": "7a9e8f89c73a71dedaa08ab261d4215ee72115a3bbc9c88a3565905251448136",
+    "questions": [
+      {
+        "page": 1,
+        "category": "application",
+        "question": "Is the MAX485 specified as half-duplex or full-duplex?",
+        "answers": [
+          "Half",
+          "half-duplex"
+        ],
+        "quote": "MAX485 Half 2.5 No No Yes 300 32 8"
+      },
+      {
+        "page": 1,
+        "category": "application",
+        "question": "How many receivers on a bus are listed for the MAX485?",
+        "answers": [
+          "32"
+        ],
+        "quote": "MAX485 Half 2.5 No No Yes 300 32 8"
+      },
+      {
+        "page": 3,
+        "category": "other",
+        "question": "What is the maximum data rate of MAX485 under the switching-characteristics conditions?",
+        "answers": [
+          "2.5 Mbps",
+          "2.5Mbps"
+        ],
+        "quote": "Maximum Data Rate fMAX 2.5 Mbps"
+      },
+      {
+        "page": 7,
+        "category": "pinout",
+        "question": "Which DIP/SO pin is the MAX485 receiver output (RO)?",
+        "answers": [
+          "1",
+          "Pin 1"
+        ],
+        "quote": "1 3 4 2 Receiver Output: If A > B by 200mV, RO will be high;\nIf A < B by 200mV, RO will be low. 2 RO"
+      },
+      {
+        "page": 13,
+        "category": "layout",
+        "question": "How should stub lengths off the main line be routed?",
+        "answers": [
+          "kept as short as possible",
+          "as short as possible"
+        ],
+        "quote": "To minimize reflections, the line should be terminated at\nboth ends in its characteristic impedance, and stub\nlengths off the main line should be kept as short as possi\u0002ble."
+      }
+    ]
+  },
+  "C20069125": {
+    "model": "S8050",
+    "sha256": "bfad4f9d64283e31b0efbed92b6cfcb059c78225395c8d096a354921577d1b7b",
+    "questions": [
+      {
+        "page": 1,
+        "category": "pinout",
+        "question": "What is the function of pin 1?",
+        "answers": [
+          "Base",
+          "B"
+        ],
+        "quote": "3\n1 2\nC\nB E"
+      },
+      {
+        "page": 1,
+        "category": "pinout",
+        "question": "What is the function of pin 3?",
+        "answers": [
+          "Collector",
+          "C"
+        ],
+        "quote": "3\n1 2\nC\nB E"
+      },
+      {
+        "page": 1,
+        "category": "power",
+        "question": "What is the maximum collector-emitter voltage VCEO?",
+        "answers": [
+          "25 V",
+          "25V"
+        ],
+        "quote": "Collector-Emitter Voltage VCEO 25"
+      },
+      {
+        "page": 1,
+        "category": "power",
+        "question": "What is the maximum collector current IC?",
+        "answers": [
+          "0.5 A",
+          "0.5A"
+        ],
+        "quote": "Collector Current IC A 0.5"
+      },
+      {
+        "page": 1,
+        "category": "other",
+        "question": "What is the maximum collector-emitter saturation voltage at IC=500mA and IB=50mA?",
+        "answers": [
+          "0.6 V",
+          "0.6V"
+        ],
+        "quote": "Collector-Emitter Saturation Voltage VCE(sat) V IC=500mA,IB=50mA － 0.6"
+      }
+    ]
+  },
+  "C5380685": {
+    "model": "AO3400A",
+    "sha256": "f136850731da3ed6d856a8667429a3d9426f0268ef4e6b46d9a85168e7e81233",
+    "questions": [
+      {
+        "page": 1,
+        "category": "other",
+        "question": "What is the package of the AO3400A?",
+        "answers": [
+          "SOT-23"
+        ],
+        "quote": "Package\nCircuit diagram\nG\nSOT-23"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the absolute maximum drain-source voltage?",
+        "answers": [
+          "30 V"
+        ],
+        "quote": "Drain-Source Voltage\nVDs\n30\nV"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the absolute maximum gate-source voltage?",
+        "answers": [
+          "±12 V"
+        ],
+        "quote": "Gate-Source Voltage\nVGS\n±12\nV"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the absolute maximum continuous drain current?",
+        "answers": [
+          "5.8 A"
+        ],
+        "quote": "Continuous Drain Current\nIb\n5.8\nA"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "What is the absolute maximum power dissipation?",
+        "answers": [
+          "1.2 W"
+        ],
+        "quote": "Power Dissipation\nPD\n1.2\nW"
+      }
+    ],
+    "ocr": {
+      "1": "f620f7cec2de3c539acdcf8080be1d0472843f3add0560c87d1621d29340a282",
+      "2": "ca7211d94e6c6a2a19b0a45aff8006feab2de1f478916767c55dd203c05f2c19"
+    }
+  },
+  "C916396": {
+    "model": "2N7002",
+    "sha256": "acd831af68d9ff92c1ec1fdcc0ceb85be14e85ca294ab05c654c38e714926831",
+    "questions": [
+      {
+        "page": 1,
+        "category": "other",
+        "question": "这份 2N7002 手册指定的封装是什么？",
+        "answers": [
+          "SOT-23"
+        ],
+        "quote": "SOT-23\nGeneral Features"
+      },
+      {
+        "page": 1,
+        "category": "power",
+        "question": "该 2N7002 的漏源电压绝对最大额定值是多少？",
+        "answers": [
+          "60 V"
+        ],
+        "quote": "Drain-Source Voltage\nVDs\n60\nV"
+      },
+      {
+        "page": 1,
+        "category": "power",
+        "question": "该 2N7002 的栅源电压绝对最大额定值是多少？",
+        "answers": [
+          "±20 V"
+        ],
+        "quote": "Gate-Source Voltage\nVGS\n±20\nV"
+      },
+      {
+        "page": 1,
+        "category": "power",
+        "question": "该 2N7002 的脉冲漏极电流最大额定值是多少？",
+        "answers": [
+          "1.2 A"
+        ],
+        "quote": "Pulsed Drain Current(Note 1)\nIDM\n1.2\nA"
+      },
+      {
+        "page": 2,
+        "category": "power",
+        "question": "VGS 为 0 V 且 IS 为 0.3 A 时，体二极管的正向电压最大值是多少？",
+        "answers": [
+          "1.5 V"
+        ],
+        "quote": "Diode Forward Voltage(Note 3)\nVsD\nVgs=0V,Is=0.3A\n1.5"
+      }
+    ],
+    "ocr": {
+      "1": "4e3f4a8a8b358e9441878966b22399612eb10bc3def6f9a55704d228733df8b6",
+      "2": "f831f293387ec4fb42af6c9dfaed7a5d380d7556753891d6b85891ffc76181b4"
+    }
+  }
+}
