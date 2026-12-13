@@ -173,7 +173,8 @@ class BriefTests(unittest.TestCase):
 
 class ConnectTests(unittest.TestCase):
     def setUp(self):
-        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        # Windows runners may expose TEMP through an 8.3 alias such as RUNNER~1.
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
 
     def test_launchers(self):
         for client, (file, group) in CLIENTS.items():
