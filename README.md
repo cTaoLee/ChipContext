@@ -4,9 +4,21 @@
 
 **0.9.1 试用版** · [试用步骤](TRY.md) · [提交反馈](https://github.com/cTaoLee/ChipContext/issues/new/choose) · [评测记录](EVALUATION.md)
 
-## 在 AI 客户端里使用
+## 复制一句话，让 AI 安装
 
-Windows 用户解压到固定目录，双击 **一键安装.cmd**，选择客户端和要使用芯知的工程目录，再选择是否联动嘉立创 EDA。安装器会自检本地 MCP 服务并写入[芯知 Skill](chipcontext/skills/chipcontext/SKILL.md) 和 MCP 配置。重新打开工程和会话后，可以问「用芯知查 C2977777 的 3.3V 供电条件，给出对应的 PDF 页码」。
+在你要使用芯知的工程中打开能联网、执行命令和写文件的 AI 编程助手，复制下面这句话发给它。无需先下载仓库。
+
+```text
+请按 https://raw.githubusercontent.com/cTaoLee/ChipContext/main/INSTALL.md 为当前工程和当前 AI 客户端安装芯知（ChipContext）的 Skill 和 MCP，并完成自检。
+```
+
+[查看 AI 安装说明](INSTALL.md) · [手动下载 0.9.1](https://github.com/cTaoLee/ChipContext/releases/download/v0.9.1/ChipContext-0.9.1.zip)
+
+默认只配置当前工程的文档库。需要读取嘉立创 EDA 时，可在口令末尾加「同时启用嘉立创 EDA 只读联动」。安装完成后按客户端提示信任该工程，新开会话试问「用芯知查 C2977777 的 3.3V 供电条件，给出 PDF 页码」。
+
+## 手动安装
+
+Windows 用户解压到固定目录，双击 **一键安装.cmd**，选择客户端和要使用芯知的工程目录，再选择是否联动嘉立创 EDA。安装器会自检本地 MCP 服务并写入[芯知 Skill](chipcontext/skills/chipcontext/SKILL.md) 和 MCP 配置。
 
 只想浏览手册可直接双击「启动芯知.cmd」。[其他系统、自动化安装、客户端目录与故障排查](TRY.md#安装-skill-和-mcp)。
 
