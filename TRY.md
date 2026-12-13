@@ -1,6 +1,43 @@
-# 芯知 0.9.0 试用清单
+# 芯知 0.9.1 试用清单
 
 先用一份公开手册验证从下载到引用的全过程，再换一个你熟悉的器件。无需注册或配置模型密钥。仓库不附带厂商 PDF。
+
+## 安装 Skill 和 MCP
+
+**Windows** 请完整解压到固定的可写目录，双击「一键安装.cmd」。按提示选择 AI 客户端，粘贴或拖入你用 AI 打开的工程目录，按需启用嘉立创 EDA 联动。首次使用需要联网准备 uv、Python 3.13 和 OCR 依赖。安装器不会安装 EDA 或更改系统 PATH。
+
+**终端或自动化** 在解压目录中运行。把路径换成已有工程。最后的 `--session auto` 可省略，省略后只使用文档库。已有 wheel 环境可直接运行 `chipcontext-setup`。
+
+~~~sh
+uv run --locked --python 3.13 --extra ocr chipcontext-setup --client cursor --project "D:/projects/my-board" --session auto
+~~~
+
+| 客户端 | --client | 工程内的 Skill 目录 | MCP 文件 |
+| --- | --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | codex | .agents/skills/chipcontext | .codex/config.toml |
+| [Claude Code](https://code.claude.com/docs/en/skills) | claude | .claude/skills/chipcontext | .mcp.json |
+| [Cursor](https://cursor.com/docs/context/skills) | cursor | .cursor/skills/chipcontext | .cursor/mcp.json |
+| [VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | vscode-local | .github/skills/chipcontext | .vscode/mcp.json |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | gemini | .gemini/skills/chipcontext | .gemini/settings.json |
+| [OpenCode](https://opencode.ai/docs/skills/) | opencode | .opencode/skills/chipcontext | opencode.json |
+| 通用导出，需手动导入 | generic | .agents/skills/chipcontext | chipcontext-mcp.json |
+
+安装器先启动自己的本地 MCP 服务并检查工具清单。自检不读取原理图或下载手册。已有其他服务配置会合并，同名配置或 Skill 不一致时会停止。若从旧版迁移，先备份原配置，确认并只移除旧的 chipcontext 条目，再运行安装器。保留安装目录和虚拟环境，避免把带有本机绝对路径的配置提交到公开仓库。
+
+客户端需支持并启用项目级 Skill 和 MCP。信任该工程并新开会话，按提示允许工具调用。输入「用芯知核对 C2977777 的引脚和 3.3V 供电，按页引用」，检查调用记录有 `prepare_context` 且返回了编号、型号与页码。自检通过只表示本地 MCP 能启动，客户端能否自动选择 Skill 还取决于版本、设置和模型。
+
+卸载时删除对应工程中由芯知安装的 Skill 文件，并从配置中仅删除 chipcontext 服务项。其他服务与缓存可以保留。
+
+### Windows 排查
+
+- 如果执行器无法启动 CMD 或 PowerShell，且已有 Python 3.11+，在项目根目录直接运行下面两行。第一行只用 Python 标准库下载固定版本 uv 并校验 SHA-256，第二行按需替换客户端和工程路径。执行器出现 Shell.NotFoundError 且没有任何 [bootstrap] 输出时，不能据此断定下载失败。保留执行器错误和脚本退出码分别排查。
+- EDA 的 CLI 依次检查 `CHIPCONTEXT_LCEDA_PRO`、PATH 和 Windows 常见安装目录。自定义目录可在 PowerShell 设置 `$env:CHIPCONTEXT_LCEDA_PRO = 'D:\EDA\lceda-pro.exe'`，然后从同一环境运行 `uv run --locked chipcontext sessions` 或启动 AI 客户端。指定路径无效会明确报错。多个窗口请用具体会话 ID 替换 auto。
+- CLI 的 JSON、Markdown 使用 UTF-8 输出。自动化程序请按 UTF-8 读取 stdout，并分开记录 stderr。若旧版 PowerShell 重定向乱码，先执行 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`。
+
+~~~powershell
+python -I bootstrap_uv.py
+.\.tools\uv-0.12.14.exe run --locked --python 3.13 --extra ocr chipcontext-setup --client codex --project "D:/projects/my-board"
+~~~
 
 ## 启动文档库
 

@@ -1,6 +1,6 @@
 [project]
 name = "chipcontext"
-version = "0.9.0"
+version = "0.9.1"
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.12,<2",
@@ -13,6 +13,7 @@ dependencies = [
 
 [project.scripts]
 chipcontext = "chipcontext:main"
+chipcontext-setup = "chipcontext.setup:main"
 
 [project.optional-dependencies]
 ocr = [

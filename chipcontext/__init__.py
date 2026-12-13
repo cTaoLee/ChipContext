@@ -105,6 +105,12 @@ def serve():
 
 def main():
     global BOARD, SESSION
+    # The Windows console uses UTF-8, but a pipe can default to GBK.
+    # Let the MCP transport manage its own streams.
+    if sys.argv[1:2] != ["serve"]:
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "action",

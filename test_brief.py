@@ -203,7 +203,7 @@ class ConnectTests(unittest.TestCase):
         path = self.root / ".mcp.json"
         path.write_text('{"mcpServers":{"existing":{}},"x":true}')
         install(self.root, "claude", config("claude"))
-        obj = json.loads(path.read_text())
+        obj = json.loads(path.read_text(encoding="utf8"))
         self.assertIn("existing", obj["mcpServers"])
         self.assertTrue(obj["x"])
         for invalid in ['{"x":1,"x":2}', "{ //note\n}", "[]"]:

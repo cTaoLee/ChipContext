@@ -1,0 +1,10 @@
+{
+  "AMD64": {
+    "file": "a1/ef/a75902b853204678521a62439fe041d549a8fa2fc3e59b1875c78463fc8a/uv-0.12.14-py3-none-win_amd64.whl",
+    "sha": "0a2f922544d045164422274ac2b15946b4d3d5435c02c6c8803d6d9eed0850cb"
+  },
+  "ARM64": {
+    "file": "df/0f/7cf61c956b30bad60cf76b979ff4ac56f823e3044aed25619f7670c59f05/uv-0.12.14-py3-none-win_arm64.whl",
+    "sha": "fa5fdbf3b7a613e45182c92c0c213cf26f2e25319cc3d1b4df7970752a5fbbe9"
+  }
+}

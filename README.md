@@ -2,7 +2,13 @@
 
 面向 AI 电路设计的只读文档中间件。给定网表位号或立创 C 编号，按设计任务挑选手册页，返回文本片段、页码、来源、文档 SHA-256 和型号出现页。视觉模型可以单独请求原页 PNG 核对表头和电路图。
 
-**0.9.0 公开试用** · [试用步骤](TRY.md) · [提交反馈](https://github.com/cTaoLee/ChipContext/issues/new/choose) · [评测记录](EVALUATION.md)
+**0.9.1 试用版** · [试用步骤](TRY.md) · [提交反馈](https://github.com/cTaoLee/ChipContext/issues/new/choose) · [评测记录](EVALUATION.md)
+
+## 在 AI 客户端里使用
+
+Windows 用户解压到固定目录，双击 **一键安装.cmd**，选择客户端和要使用芯知的工程目录，再选择是否联动嘉立创 EDA。安装器会自检本地 MCP 服务并写入[芯知 Skill](chipcontext/skills/chipcontext/SKILL.md) 和 MCP 配置。重新打开工程和会话后，可以问「用芯知查 C2977777 的 3.3V 供电条件，给出对应的 PDF 页码」。
+
+只想浏览手册可直接双击「启动芯知.cmd」。[其他系统、自动化安装、客户端目录与故障排查](TRY.md#安装-skill-和-mcp)。
 
 ## 第一次试用
 

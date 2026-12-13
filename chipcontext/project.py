@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import cache
+from .executable import eda_executable
 from .source import load
 
 READ = """const before=await eda.dmt_SelectControl.getCurrentDocumentInfo();
@@ -41,10 +42,10 @@ def cli(*args):
     with _CLI_LOCK:
         try:
             proc = subprocess.run(
-                ["lceda-pro", *args], capture_output=True, check=False, encoding="utf8", timeout=65
+                [eda_executable(), *args], capture_output=True, check=False, encoding="utf8", timeout=65
             )
         except FileNotFoundError as exc:
-            raise ValueError("未找到 lceda-pro，请安装嘉立创 EDA 专业版并配置 PATH") from exc
+            raise ValueError("无法启动 lceda-pro，请检查 CHIPCONTEXT_LCEDA_PRO 和 PATH") from exc
         except subprocess.TimeoutExpired as exc:
             raise ValueError("EDA 响应超时，请检查当前窗口") from exc
     try:
