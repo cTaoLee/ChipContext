@@ -101,10 +101,12 @@ function schedule() {
 }
 async function syncBoard(reset = false, prepare = false) {
   if (inFlight || !$("session").value) return;
+  if (reset) $("railValues").value = "";
+  $("powerResult").replaceChildren();
   prepare = prepare || $("autoPrepare").checked;
   clearTimeout(timer);
   inFlight = true;
-  const buttons = ["session", "sync", "prepare", "discover"];
+  const buttons = ["session", "sync", "prepare", "discover", "powerRun"];
   buttons.forEach((id) => ($(id).disabled = true));
   $("boardInfo").textContent = prepare
     ? "正在按编号获取缺失手册…"
@@ -172,6 +174,8 @@ async function discover() {
   if (inFlight) return;
   clearTimeout(timer);
   snapshot = null;
+  $("powerResult").replaceChildren();
+  $("railValues").value = "";
   drawBoard();
   $("boardInfo").textContent = "正在查找嘉立创 EDA 窗口…";
   $("boardStats").textContent = "";
@@ -214,3 +218,53 @@ $("prepare").onclick = () => syncBoard(false, true);
 $("poll").onchange = schedule;
 $("partFilter").oninput = drawBoard;
 $("chipsOnly").onchange = drawBoard;
+
+function showPower(data) {
+  const host = $("powerResult");
+  const labels = { conflict: "异常", partial: "待核实", unverified: "无法验证", checked: "已查项无差异" };
+  host.replaceChildren(el("strong", Object.entries(data.counts)
+    .map(([k, count]) => labels[k] + " " + count).join(" · ")));
+  if (data.unknown_voltages.length)
+    host.append(el("p", "缺少电压声明 · " + data.unknown_voltages.join("、")));
+  for (const msg of [data.warning, ...data.pending, data.notice])
+    if (msg) host.append(el("p", msg));
+  for (const p of data.parts) {
+    const card = el("details");
+    card.open = p.status === "conflict";
+    card.dataset.status = p.status;
+    card.append(el("summary", [p.ref, labels[p.status], p.model, p.code, p.package].filter(Boolean).join(" · ")));
+    for (const pin of p.power_pins) {
+      const net = pin.net === null ? "连接未知" : pin.net || "未连接";
+      const volts = pin.voltage_v == null ? "" : " · " + pin.voltage_v + " V";
+      card.append(el("p", (pin.manual_only ? "候选 · " : "") + pin.pin + " 脚 " + pin.name + " → " + net + volts + " · p." + pin.page));
+    }
+    if (p.supply)
+      card.append(el("p", "推荐 " + p.supply.rail + " " + p.supply.min_v + "–" + p.supply.max_v + " V · p." + p.supply.page));
+    for (const issue of p.issues)
+      card.append(el("p", issue.message + " · p." + issue.page, "powerIssue"));
+    for (const msg of p.pending) card.append(el("p", "待核实 · " + msg));
+    host.append(card);
+  }
+}
+$("railValues").oninput = () => $("powerResult").replaceChildren();
+$("powerRun").onclick = async () => {
+  if (inFlight) return;
+  if (!snapshot || !$("session").value) return notify("请先同步工程");
+  $("poll").checked = false;
+  clearTimeout(timer);
+  inFlight = true;
+  const controls = ["discover", "session", "sync", "prepare", "powerRun", "railValues", "poll"];
+  controls.forEach((id) => ($(id).disabled = true));
+  $("powerResult").textContent = "正在重新读取工程并核对手册…";
+  try {
+    showPower(await api("power", {
+      session: $("session").value,
+      voltages: $("railValues").value.trim() || "{}",
+    }));
+  } catch (e) {
+    $("powerResult").textContent = e.message;
+  } finally {
+    inFlight = false;
+    controls.forEach((id) => ($(id).disabled = false));
+  }
+};

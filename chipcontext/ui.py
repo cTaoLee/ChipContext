@@ -14,8 +14,10 @@ from .brief import build
 from .connect import config
 from .context import render
 from .download import MAX_BYTES
+from .knowledge import profile
 from .ocr import recognize
 from .part_review import review_part
+from .power import report
 from .project import Monitor, sessions
 from .reference import get_reference_design, image_bytes
 from .review import review_netlist
@@ -42,11 +44,13 @@ def action(name, code, opts):
     if name == "fetch":
         load(code, bool(opts.get("refresh")))
         return {"code": code}
+    if name == "brief":
+        return {"text": build(opts["task"], [code], local_only=True)}
+    if name == "profile":
+        return profile(code, opts.get("topic", ""), local_only=True)
     doc = cache.cached(code)
     if not doc:
         raise ValueError("本地文件不完整，请重新获取")
-    if name == "brief":
-        return {"text": build(opts["task"], [code])}
     if name == "reference":
         return get_reference_design(
             code,
@@ -168,7 +172,7 @@ class Handler(BaseHTTPRequestHandler):
                         if not self.server.fixed
                         else {"sessions": [], "fixed": True}
                     )
-                elif name == "sync":
+                elif name in ("sync", "power"):
                     if self.server.fixed:
                         monitor = self.server.fixed
                     else:
@@ -182,7 +186,10 @@ class Handler(BaseHTTPRequestHandler):
                         if opts.get("reset") or sid not in self.server.monitors:
                             self.server.monitors[sid] = Monitor(session=sid)
                         monitor = self.server.monitors[sid]
-                    out = monitor.sync(prepare=opts.get("prepare") is True)
+                    if name == "power":
+                        out = report(monitor, opts.get("voltages"))
+                    else:
+                        out = monitor.sync(prepare=opts.get("prepare") is True)
                 else:
                     out = action(name, opts.get("code", ""), opts)
             status = 200

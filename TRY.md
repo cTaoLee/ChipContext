@@ -1,6 +1,8 @@
-# 芯知 0.9.1 试用清单
+# 芯知 0.10.0a1 试用清单
 
 先用一份公开手册验证从下载到引用的全过程，再换一个你熟悉的器件。无需注册或配置模型密钥。仓库不附带厂商 PDF。
+
+试用新版可先查看 [ADS1299 芯片档案](PROFILE.md) 和 [工程供电风险报告](POWER.md)。
 
 ## 安装 Skill 和 MCP
 
@@ -24,7 +26,7 @@ uv run --locked --python 3.13 --extra ocr chipcontext-setup --client cursor --pr
 | [OpenCode](https://opencode.ai/docs/skills/) | opencode | .opencode/skills/chipcontext | opencode.json |
 | 通用导出，需手动导入 | generic | .agents/skills/chipcontext | chipcontext-mcp.json |
 
-安装器先启动自己的本地 MCP 服务并检查工具清单。自检不读取原理图或下载手册。已有其他服务配置会合并，同名配置或 Skill 不一致时会停止。若从旧版迁移，先备份原配置，确认并只移除旧的 chipcontext 条目，再运行安装器。保留安装目录和虚拟环境，避免把带有本机绝对路径的配置提交到公开仓库。
+安装器先启动自己的本地 MCP 服务并检查工具清单。自检不读取原理图或下载手册。已有其他服务配置会合并，同名配置或 Skill 不一致时会停止。若从 0.9.1 迁移，先备份工程里的 MCP 配置和上表对应的 chipcontext Skill 目录。确认旧版 Skill 无自定义修改后，将其移到客户端扫描范围外，仅移除 MCP 配置中的 chipcontext 服务项，再运行安装器。原有手册缓存可以复用。保留安装目录和虚拟环境，避免把带有本机绝对路径的配置提交到公开仓库。
 
 客户端需支持并启用项目级 Skill 和 MCP。信任该工程并新开会话，按提示允许工具调用。输入「用芯知核对 C2977777 的引脚和 3.3V 供电，按页引用」，检查调用记录有 `prepare_context` 且返回了编号、型号与页码。自检通过只表示本地 MCP 能启动，客户端能否自动选择 Skill 还取决于版本、设置和模型。
 

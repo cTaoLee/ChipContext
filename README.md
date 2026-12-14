@@ -2,9 +2,13 @@
 
 面向 AI 电路设计的只读文档中间件。给定网表位号或立创 C 编号，按设计任务挑选手册页，返回文本片段、页码、来源、文档 SHA-256 和型号出现页。视觉模型可以单独请求原页 PNG 核对表头和电路图。
 
-**0.9.1 试用版** · [试用步骤](TRY.md) · [提交反馈](https://github.com/cTaoLee/ChipContext/issues/new/choose) · [评测记录](EVALUATION.md)
+**0.10.0a1 公开试用版** · [芯片档案](PROFILE.md) · [试用步骤](TRY.md) · [提交反馈](https://github.com/cTaoLee/ChipContext/issues/new/choose) · [评测记录](EVALUATION.md)
 
-## 复制一句话，让 AI 安装
+**试用芯片档案**。解压试用包，双击「启动芯知.cmd」，获取并选中 `C476817`，进入「AI 接入 → 芯片档案」。首次查询在本地整理手册，以后按主题读取带页码的证据。接入 AI 可用下方口令或本包的「一键安装.cmd」。
+
+**新增 · [工程供电风险报告](POWER.md)**。导出嘉立创专业版 `.enet` 或连接活动原理图，按位号检查供电脚。先留空电压查看待确认网络，再为整份网表声明一次电压。支持命令行 `power`、MCP `review_project` 和网页「EDA 工程 → 供电风险报告」。
+
+## 复制一句话，让 AI 安装公开版
 
 在你要使用芯知的工程中打开能联网、执行命令和写文件的 AI 编程助手，复制下面这句话发给它。无需先下载仓库。
 
@@ -12,7 +16,7 @@
 请按 https://raw.githubusercontent.com/cTaoLee/ChipContext/main/INSTALL.md 为当前工程和当前 AI 客户端安装芯知（ChipContext）的 Skill 和 MCP，并完成自检。
 ```
 
-[查看 AI 安装说明](INSTALL.md) · [手动下载 0.9.1](https://github.com/cTaoLee/ChipContext/releases/download/v0.9.1/ChipContext-0.9.1.zip)
+[查看 AI 安装说明](INSTALL.md) · [手动下载 0.10.0a1](https://github.com/cTaoLee/ChipContext/releases/download/v0.10.0a1/ChipContext-0.10.0a1.zip)
 
 默认只配置当前工程的文档库。需要读取嘉立创 EDA 时，可在口令末尾加「同时启用嘉立创 EDA 只读联动」。安装完成后按客户端提示信任该工程，新开会话试问「用芯知查 C2977777 的 3.3V 供电条件，给出 PDF 页码」。
 
@@ -246,7 +250,7 @@ auto 只在唯一窗口时生效，多个窗口需用 sessions 列出的 ID。�
 |uv run chipcontext context C2977777 --model CH340G|型号冲突，退出码 1|
 |uv run chipcontext context C2977777 --stage custom --query NONEXISTENT_XYZ|no_text_match，结果为空|
 |uv run python -m unittest -v|离线测试全部通过|
-|uv run python smoke.py|启动真实 MCP 子进程，工具数 15，验证 8 个引脚、表格复用和 PNG，拒绝 U2。首次需联网|
+|uv run python smoke.py|启动真实 MCP 子进程，共 17 个工具，验证芯片档案、8 个引脚、表格复用和 PNG，拒绝 U2。首次需联网|
 
 ## 可复现实测
 

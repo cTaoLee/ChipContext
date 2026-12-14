@@ -26,6 +26,7 @@ async def run():
             "prepare_context",
             "review_netlist",
             "review_part",
+            "review_project",
             "context",
             "search",
             "project_context",
@@ -33,6 +34,7 @@ async def run():
             "project_reference",
             "page_image",
             "inventory",
+            "get_chip_profile",
             "check_update",
             "structure",
             "recognize",
@@ -46,6 +48,9 @@ async def run():
         )
         assert "8=V3 p.2" in brief.content[0].text and "power" in brief.content[0].text
         print("Task routing and portable launcher OK")
+        archive = await s.call_tool("get_chip_profile", {"code": "C2977777", "topic": "pinout"})
+        assert not archive.isError and archive.structuredContent["profile_hit"]
+        assert archive.structuredContent["sha256"] in brief.content[0].text
         audit = await s.call_tool(
             "review_netlist",
             {
@@ -127,6 +132,9 @@ async def run():
         )
         assert diagram.content[0].type == "image"
         print("Application section, diagram crop and conditional evidence OK")
+        review = await s.call_tool("review_project", {"voltages": {"GND": 0}})
+        assert not review.isError and review.structuredContent["chips"] == 2
+        assert review.structuredContent["status"] == "unverified"
         sync = await s.call_tool("project_sync", {})
         assert sync.structuredContent["chips"] == 2
         board_ref = await s.call_tool("project_reference", {"ref": "U1", "query": "统一供电"})

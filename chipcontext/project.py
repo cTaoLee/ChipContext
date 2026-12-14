@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import cache
 from .executable import eda_executable
+from .review import unique
 from .source import load
 
 READ = """const before=await eda.dmt_SelectControl.getCurrentDocumentInfo();
@@ -20,7 +21,9 @@ const f=await eda.sch_ManufactureData.getNetlistFile(undefined,'JLCEDA');
 if(!f) throw Error('NO_NETLIST');
 const net=JSON.parse(await f.text());
 const after=await eda.dmt_SelectControl.getCurrentDocumentInfo();
-if(before.tabId!==after?.tabId || net.projectId!==before.parentProjectUuid)
+if(!before.tabId || before.tabId!==after?.tabId || before.uuid!==after?.uuid ||
+ after?.parentProjectUuid!==before.parentProjectUuid ||
+ net.projectId!==before.parentProjectUuid)
  throw Error("PROJECT_CHANGED");
 return JSON.stringify(net);"""
 
@@ -42,7 +45,11 @@ def cli(*args):
     with _CLI_LOCK:
         try:
             proc = subprocess.run(
-                [eda_executable(), *args], capture_output=True, check=False, encoding="utf8", timeout=65
+                [eda_executable(), *args],
+                capture_output=True,
+                check=False,
+                encoding="utf8",
+                timeout=65,
             )
         except FileNotFoundError as exc:
             raise ValueError("无法启动 lceda-pro，请检查 CHIPCONTEXT_LCEDA_PRO 和 PATH") from exc
@@ -72,7 +79,11 @@ def sessions():
     if not isinstance(result, list):
         raise TypeError("无法读取 EDA 会话清单")
     return [
-        {"id": str(s["sessionId"]), "title": s.get("title") or "EDA", "origin": s.get("origin", "")}
+        {
+            "id": str(s["sessionId"]),
+            "title": s.get("title") or "EDA",
+            "origin": s.get("origin", ""),
+        }
         for s in result
         if s.get("sessionId")
     ]
@@ -91,13 +102,13 @@ def resolve_session(value):
 
 def live(session):
     result = cli("invoke", "--session", resolve_session(session), "--code", READ)
-    net = json.loads(result) if isinstance(result, str) else result
+    net = json.loads(result, object_pairs_hook=unique) if isinstance(result, str) else result
     if not isinstance(net, dict) or not net.get("projectId"):
         raise ValueError("缺少工程标识，无法安全匹配")
     return net
 
 
-def parts(net, *, fingerprint=False):
+def parts(net, *, fingerprint=False, include_pins=False):
     if not isinstance(net, dict) or not isinstance(net.get("components"), (dict, list)):
         raise TypeError("未找到 components，请核对 JLCEDA JSON 网表")
     rows = net["components"]
@@ -109,7 +120,8 @@ def parts(net, *, fingerprint=False):
 
         def field(*names, attrs=attrs):
             return next(
-                (str(attrs[k]).strip() for k in names if attrs.get(k) and str(attrs[k]).strip()), ""
+                (str(attrs[k]).strip() for k in names if attrs.get(k) and str(attrs[k]).strip()),
+                "",
             )
 
         ref = field("Designator", "designator", "位号")
@@ -123,19 +135,29 @@ def parts(net, *, fingerprint=False):
         if not model and chip and MPN.fullmatch(value):
             model = value
             origin = "value"
-        pins = row.get("pinInfoMap") or {}
+        pins = row.get("pinInfoMap")
+        if not isinstance(pins, dict):
+            pins = {}
         out.append(
             {
                 "ref": ref,
                 "model": model,
                 "model_source": origin,
                 "chip": chip,
-                "package": field("Footprint", "FootprintName", "Origin Footprint", "封装"),
+                "package": field(
+                    "FootprintName",
+                    "Origin Footprint",
+                    "封装",
+                    "Supplier Footprint",
+                    "Footprint",
+                ),
                 "code": code if re.fullmatch(r"C[0-9]{1,12}", code) else None,
                 "pin_count": len(pins),
                 "value": value,
             }
         )
+        if include_pins:
+            out[-1]["_pins"] = pins
         if fingerprint:
             out[-1]["_wiring"] = cache.digest(json.dumps(pins, sort_keys=True).encode())
     return out
@@ -193,24 +215,24 @@ class Monitor:
             for name, items in zip(batch, results, strict=True):
                 self.lookups[name] = (now + (3600 if items else 60), items)
 
-    def snapshot(self):
+    def snapshot(self, *, power=False):
         if self.session:
             self.session = resolve_session(self.session)
             net = live(self.session)
         elif self.board:
-            net = json.loads(Path(self.board).read_text("utf-8-sig"))
+            net = json.loads(Path(self.board).read_text("utf-8-sig"), object_pairs_hook=unique)
         else:
             raise ValueError("请指定 --board 或 --session")
         project = net.get("projectId") if isinstance(net, dict) else None
         if self.project and self.project != project:
             raise ValueError("检测到工程切换，已停止匹配，请重新连接")
-        rows = parts(net, fingerprint=True)
+        rows = parts(net, fingerprint=not power, include_pins=power)
         self.project = project
         return rows
 
-    def sync(self, prepare=False):
+    def sync(self, prepare=False, *, power=False):
         with self.lock:
-            rows = self.snapshot()
+            rows = self.snapshot(power=power)
             counts = Counter(p["ref"].casefold() for p in rows)
             needs = [
                 p
@@ -273,6 +295,9 @@ class Monitor:
                         if documents[code]["model"].casefold() == p["model"].casefold()
                         else "model_conflict"
                     )
+            if power:
+                # Return the same snapshot for analysis without consuming sync changes.
+                return rows, warning
             current = {
                 p["ref"]: (
                     p["code"] if p.get("match") == "netlist" else None,

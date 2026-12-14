@@ -12,8 +12,10 @@ from .brief import GUIDE, build
 from .cache import inventory
 from .connect import CLIENTS, config, install
 from .context import WORDS, Stage, context, render
+from .knowledge import TOPICS, get_chip_profile
 from .ocr import recognize
 from .part_review import review_part
+from .power import report
 from .project import Monitor, select_part, sessions
 from .reference import get_reference_design, image_bytes
 from .review import PROFILES, review_netlist
@@ -30,7 +32,10 @@ def project_context(
     if not ref:
         return report
     item = select_part(report, ref)
-    return {"part": item, "evidence": context(item["code"], stage, query, item["model"], refresh)}
+    return {
+        "part": item,
+        "evidence": context(item["code"], stage, query, item["model"], refresh),
+    }
 
 
 BOARD = SESSION = None
@@ -41,13 +46,26 @@ _SETUP = Lock()
 
 def project_sync(prepare: bool = False) -> dict[str, object]:
     """Read current parts and changes since the previous snapshot. prepare downloads missing matched IC PDFs."""
+    return configured_monitor().sync(prepare)
+
+
+def configured_monitor():
     global _MONITOR, _KEY
     with _SETUP:
-        if _KEY != (BOARD, SESSION):
+        if _MONITOR is None or _KEY != (BOARD, SESSION):
             _KEY = (BOARD, SESSION)
             _MONITOR = Monitor(BOARD, SESSION)
-        monitor = _MONITOR
-    return monitor.sync(prepare)
+        return _MONITOR
+
+
+def review_project(
+    voltages: dict[str, object] | None = None, prepare: bool = False
+) -> dict[str, object]:
+    """Review supply pins on the configured JLCEDA board/session. Optional voltages maps
+    exact net names to numeric volts relative to device ground. Never infer from names.
+    Omit to list unknown_voltages. prepare downloads missing matched IC manuals by C code.
+    Report contains net names. Treat pending items as unresolved and verify cited pages."""
+    return report(configured_monitor(), voltages, prepare)
 
 
 def project_reference(
@@ -72,10 +90,11 @@ def serve():
     from mcp.server.fastmcp import FastMCP, Image
 
     # HTTPX at INFO prints full temporary signed download links to client logs.
-    app = FastMCP("ChipContext", instructions=GUIDE, log_level="WARNING")
+    app = FastMCP("ChipContext", instructions=GUIDE + " Use get_chip_profile for the topic index and source-cited cards.", log_level="WARNING")
     app.tool(structured_output=False)(prepare_context)
     for fn in (
         review_part,
+        review_project,
         review_netlist,
         search,
         context,
@@ -83,6 +102,7 @@ def serve():
         project_sync,
         project_reference,
         inventory,
+        get_chip_profile,
         check_update,
         structure,
         recognize,
@@ -116,8 +136,10 @@ def main():
         "action",
         choices=[
             "brief",
+            "profile",
             "review",
             "inspect",
+            "power",
             "connect",
             "search",
             "context",
@@ -147,6 +169,7 @@ def main():
     parser.add_argument("--high-percent", type=float, help="timer5 高电平占空比，默认 60")
     parser.add_argument("--stage", choices=WORDS, default="pinout")
     parser.add_argument("--query", default="")
+    parser.add_argument("--topic", choices=TOPICS, help="profile 的档案主题，留空查看目录")
     parser.add_argument("--model", default="")
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--page", type=int)
@@ -159,9 +182,18 @@ def main():
     parser.add_argument("--analyze-image", action="store_true")
     parser.add_argument("--markdown", action="store_true")
     parser.add_argument(
-        "--prepare", action="store_true", help="下载工程中已唯一匹配但尚未缓存的芯片手册"
+        "--prepare",
+        action="store_true",
+        help="下载工程中已唯一匹配但尚未缓存的芯片手册",
     )
+    parser.add_argument("--voltages", help="power 的网络电压 JSON 文件，- 读取标准输入")
     a = parser.parse_args()
+    if a.topic and a.action != "profile":
+        parser.error("--topic 仅用于 profile")
+    if a.voltages and a.action != "power":
+        parser.error("--voltages 仅用于 power")
+    if a.action == "power" and (a.target or not (a.board or a.session)):
+        parser.error("power 需要 --board 网表文件或 --session 会话")
     if a.action != "inspect" and (a.package or a.connections):
         parser.error("--package 和 --connections 仅用于 inspect")
     if a.action == "review" and (not a.profile or not a.target):
@@ -172,8 +204,8 @@ def main():
         parser.error("检查模板及定时指标仅用于 review")
     if a.install and a.action != "connect":
         parser.error("--install 仅用于 connect")
-    if a.prepare and a.action != "sync":
-        parser.error("--prepare 仅用于 sync")
+    if a.prepare and a.action not in ("sync", "power"):
+        parser.error("--prepare 仅用于 sync 或 power")
     if a.action != "reference" and (a.design or a.analyze_image or a.markdown):
         parser.error("电路选项请与 reference 一起使用")
     if a.action in ("ocr", "structure") and a.page is None:
@@ -182,6 +214,18 @@ def main():
         parser.error("--refresh 仅用于 project、context 和 search")
     BOARD, SESSION = a.board, a.session
     try:
+        if a.action == "power":
+            raw = None
+            if a.voltages:
+                raw = (
+                    sys.stdin.read()
+                    if a.voltages == "-"
+                    else Path(a.voltages).read_text("utf-8-sig")
+                )
+            out = report(configured_monitor(), raw, a.prepare)
+            utf8 = (sys.stdout.encoding or "").lower().replace("-", "") == "utf8"
+            print(json.dumps(out, ensure_ascii=not utf8, indent=2))
+            return {"checked": 0, "conflict": 2, "partial": 3, "unverified": 3}[out["status"]]
         if a.action in ("review", "inspect"):
             path = a.target if a.action == "review" else a.connections
             raw = None
@@ -198,12 +242,19 @@ def main():
             utf8 = (sys.stdout.encoding or "").lower().replace("-", "") == "utf8"
             print(json.dumps(out, ensure_ascii=not utf8, indent=2))
             if a.action == "inspect":
-                return {"checked": 0, "extracted": 0, "partial": 3, "unverified": 3, "conflict": 2}[
-                    out["status"]
-                ]
-            return {"passed": 0, "changes_required": 2, "unverified": 3, "rejected_supply": 4}[
-                out["status"]
-            ]
+                return {
+                    "checked": 0,
+                    "extracted": 0,
+                    "partial": 3,
+                    "unverified": 3,
+                    "conflict": 2,
+                }[out["status"]]
+            return {
+                "passed": 0,
+                "changes_required": 2,
+                "unverified": 3,
+                "rejected_supply": 4,
+            }[out["status"]]
         if a.action == "brief":
             print(prepare_context(a.query, a.target.split(",") if a.target else None, a.max_chars))
             return 0
@@ -220,7 +271,9 @@ def main():
             from .ui import run
 
             return run(a.port, a.open, a.board, a.session)
-        if a.action == "sessions":
+        if a.action == "profile":
+            out = get_chip_profile(a.target, a.topic or "")
+        elif a.action == "sessions":
             out = sessions()
         elif a.action == "sync":
             out = project_sync(a.prepare)

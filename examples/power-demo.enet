@@ -1,0 +1,282 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "gge1": {
+      "props": {
+        "Designator": "U1",
+        "Footprint": "0123456789abcdef",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27",
+        "Supplier Part": "C10090",
+        "Manufacturer Part": "SN74HC00DR"
+      },
+      "pinInfoMap": {
+        "14": {
+          "name": "VCC",
+          "number": "14",
+          "net": "+3V3",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "13": {"net": ""},
+        "12": {"net": ""},
+        "11": {"net": ""},
+        "10": {"net": ""},
+        "9": {"net": ""},
+        "8": {"net": ""},
+        "7": {
+          "name": "GND",
+          "number": "7",
+          "net": "GND",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "6": {"net": ""},
+        "5": {"net": ""},
+        "4": {"net": ""},
+        "3": {"net": ""},
+        "2": {"net": ""},
+        "1": {"net": ""}
+      }
+    },
+    "gge2": {
+      "props": {
+        "Designator": "U2",
+        "Footprint": "0123456789abcdef",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27",
+        "Supplier Part": "C10090",
+        "Manufacturer Part": "SN74HC00DR"
+      },
+      "pinInfoMap": {
+        "14": {
+          "name": "VCC",
+          "number": "14",
+          "net": "GND",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "13": {"net": ""},
+        "12": {"net": ""},
+        "11": {"net": ""},
+        "10": {"net": ""},
+        "9": {"net": ""},
+        "8": {"net": ""},
+        "7": {
+          "name": "GND",
+          "number": "7",
+          "net": "+3V3",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "6": {"net": ""},
+        "5": {"net": ""},
+        "4": {"net": ""},
+        "3": {"net": ""},
+        "2": {"net": ""},
+        "1": {"net": ""}
+      }
+    },
+    "gge3": {
+      "props": {
+        "Designator": "U3",
+        "Footprint": "0123456789abcdef",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27",
+        "Supplier Part": "C10090",
+        "Manufacturer Part": "SN74HC00DR"
+      },
+      "pinInfoMap": {
+        "14": {
+          "name": "VCC",
+          "number": "14",
+          "net": "+5V",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "13": {"net": ""},
+        "12": {"net": ""},
+        "11": {"net": ""},
+        "10": {"net": ""},
+        "9": {"net": ""},
+        "8": {"net": ""},
+        "7": {
+          "name": "GND",
+          "number": "7",
+          "net": "GND",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "6": {"net": ""},
+        "5": {"net": ""},
+        "4": {"net": ""},
+        "3": {"net": ""},
+        "2": {"net": ""},
+        "1": {"net": ""}
+      }
+    },
+    "gge4": {
+      "props": {
+        "Designator": "U4",
+        "Footprint": "0123456789abcdef",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27"
+      },
+      "pinInfoMap": {
+        "14": {
+          "name": "VCC",
+          "number": "14",
+          "net": "VCC",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "13": {"net": ""},
+        "12": {"net": ""},
+        "11": {"net": ""},
+        "10": {"net": ""},
+        "9": {"net": ""},
+        "8": {"net": ""},
+        "7": {
+          "name": "GND",
+          "number": "7",
+          "net": "GND",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "6": {"net": ""},
+        "5": {"net": ""},
+        "4": {"net": ""},
+        "3": {"net": ""},
+        "2": {"net": ""},
+        "1": {"net": ""}
+      }
+    },
+    "gge5": {
+      "props": {
+        "Designator": "U5",
+        "Footprint": "0123456789abcdef",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27",
+        "Supplier Part": "C10090",
+        "Manufacturer Part": "SN74HC00DR"
+      },
+      "pinInfoMap": {
+        "14": {
+          "name": "VCC",
+          "number": "14",
+          "net": "GND",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "13": {"net": ""},
+        "12": {"net": ""},
+        "11": {"net": ""},
+        "10": {"net": ""},
+        "9": {"net": ""},
+        "8": {"net": ""},
+        "7": {
+          "name": "GND",
+          "number": "7",
+          "net": "GND",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "6": {"net": ""},
+        "5": {"net": ""},
+        "4": {"net": ""},
+        "3": {"net": ""},
+        "2": {"net": ""},
+        "1": {"net": ""}
+      }
+    },
+    "gge6": {
+      "props": {
+        "Designator": "U6",
+        "Footprint": "0123456789abcdef",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27",
+        "Supplier Part": "C10090",
+        "Manufacturer Part": "SN74HC00DR"
+      },
+      "pinInfoMap": {
+        "14": {
+          "name": "VCC",
+          "number": "14",
+          "net": "",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "13": {"net": ""},
+        "12": {"net": ""},
+        "11": {"net": ""},
+        "10": {"net": ""},
+        "9": {"net": ""},
+        "8": {"net": ""},
+        "7": {
+          "name": "GND",
+          "number": "7",
+          "net": "GND",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "6": {"net": ""},
+        "5": {"net": ""},
+        "4": {"net": ""},
+        "3": {"net": ""},
+        "2": {"net": ""},
+        "1": {"net": ""}
+      }
+    },
+    "gge7": {
+      "props": {
+        "Designator": "U7",
+        "Footprint": "0123456789abcdef",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27",
+        "Supplier Part": "C10090",
+        "Manufacturer Part": "SN74HC00DR"
+      },
+      "pinInfoMap": {
+        "14": {
+          "name": "VCC",
+          "number": "14",
+          "net": "HIGH",
+          "props": {
+            "Pin Number": "14"
+          }
+        },
+        "13": {"net": ""},
+        "12": {"net": ""},
+        "11": {"net": ""},
+        "10": {"net": ""},
+        "9": {"net": ""},
+        "8": {"net": ""},
+        "7": {
+          "name": "GND",
+          "number": "7",
+          "net": "GND",
+          "props": {
+            "Pin Number": "7"
+          }
+        },
+        "6": {"net": ""},
+        "5": {"net": ""},
+        "4": {"net": ""},
+        "3": {"net": ""},
+        "2": {"net": ""},
+        "1": {"net": ""}
+      }
+    },
+    "gge8": {
+      "props": {
+        "Designator": "R1",
+        "Value": "10K"
+      }
+    }
+  }
+}

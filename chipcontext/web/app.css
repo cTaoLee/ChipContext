@@ -678,7 +678,8 @@ summary {
   width: auto;
   padding: 8px 20px;
 }
-#aiTask {
+#aiTask,
+#aiKnowledge {
   margin-bottom: 16px;
 }
 #aiTabs {
@@ -749,4 +750,36 @@ summary {
     display: block;
     width: 24px;
   }
+}
+
+#powerPanel {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#powerPanel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#boardDialog #railValues {
+  flex: 1;
+  min-width: 150px;
+  padding: 8px;
+}
+#powerResult {
+  max-height: 36vh;
+  overflow: auto;
+}
+#powerResult:not(:empty) {
+  margin-top: 12px;
+}
+#powerResult details {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+#powerResult [data-status="conflict"] summary,
+#powerResult .powerIssue {
+  color: #b43422;
 }

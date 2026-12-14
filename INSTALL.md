@@ -8,7 +8,7 @@
 
 ## 给执行安装的 AI
 
-目标是把 0.9.1 的 Skill 与本地 stdio MCP 服务接到用户当前的工程。请实际执行安装和检查。若你只能提供聊天、没有终端或写文件权限，说明限制并提供[手动安装方式](https://github.com/cTaoLee/ChipContext/blob/main/TRY.md)。不要宣称已安装。
+目标是把 0.10.0a1 的 Skill 与本地 stdio MCP 服务接到用户当前的工程。请实际执行安装和检查。若你只能提供聊天、没有终端或写文件权限，说明限制并提供[手动安装方式](https://github.com/cTaoLee/ChipContext/blob/main/TRY.md)。不要宣称已安装。
 
 ### 1. 确定工程与客户端
 
@@ -27,10 +27,10 @@
 
 ### 2. 获取固定版本
 
-在用户主目录下使用持久目录 `.chipcontext/apps/ChipContext-0.9.1`，下文记为 `APP`。不要放在临时目录或工程仓库内，生成的 MCP 命令会引用这里的虚拟环境。
+在用户主目录下使用持久目录 `.chipcontext/apps/ChipContext-0.10.0a1`，下文记为 `APP`。不要放在临时目录或工程仓库内，生成的 MCP 命令会引用这里的虚拟环境。
 
-1. 从 GitHub Releases 下载 [ChipContext-0.9.1.zip](https://github.com/cTaoLee/ChipContext/releases/download/v0.9.1/ChipContext-0.9.1.zip) 和 [SHA256SUMS-0.9.1.txt](https://github.com/cTaoLee/ChipContext/releases/download/v0.9.1/SHA256SUMS-0.9.1.txt) 到临时目录。使用正常 HTTPS 验证并跟随重定向。无需 GitHub 账号、Git 或模型密钥。
-2. 使用系统 SHA-256 工具或 Python hashlib 对比校验文件中 **ChipContext-0.9.1.zip** 一行的完整摘要。校验失败或下载的是错误页面时停止，勿执行。解压到临时目录，检查唯一根目录为 `ChipContext-0.9.1`，内有 `pyproject.toml`、`uv.lock` 和 `chipcontext/setup.py`。
+1. 从 GitHub Releases 下载 [ChipContext-0.10.0a1.zip](https://github.com/cTaoLee/ChipContext/releases/download/v0.10.0a1/ChipContext-0.10.0a1.zip) 和 [SHA256SUMS-0.10.0a1.txt](https://github.com/cTaoLee/ChipContext/releases/download/v0.10.0a1/SHA256SUMS-0.10.0a1.txt) 到临时目录。使用正常 HTTPS 验证并跟随重定向。无需 GitHub 账号、Git 或模型密钥。
+2. 使用系统 SHA-256 工具或 Python hashlib 对比校验文件中 **ChipContext-0.10.0a1.zip** 一行的完整摘要。校验失败或下载的是错误页面时停止，勿执行。解压到临时目录，检查唯一根目录为 `ChipContext-0.10.0a1`，内有 `pyproject.toml`、`uv.lock` 和 `chipcontext/setup.py`。
 3. 首次安装将这个根目录完整放到 `APP`。重复安装时核对已有源码与已校验的发行包一致再复用，忽略运行生成的虚拟环境和缓存。若已有目录被修改或来源不明，保留并报告冲突，不覆盖。不要删除其他版本或已有手册缓存。
 
 ### 3. 准备运行环境
@@ -41,6 +41,8 @@
 - macOS / Linux 有 Python 3 时可在 APP 内执行 `python3 -m venv .uv-bootstrap` 和 `.uv-bootstrap/bin/python -m pip install uv==0.12.14`，随后使用该目录下的 `.uv-bootstrap/bin/uv`。如果连 Python 也没有，请参照 [uv 官方安装说明](https://docs.astral.sh/uv/getting-started/installation/)获取适配的独立程序。需要超出当前授权的操作时先说明原因。
 
 ### 4. 无交互安装
+
+从 0.9.1 升级时，先检查现有配置和 Skill。若用户已要求升级，先备份这两个文件到客户端扫描范围外。确认 Skill 和服务项均为旧版安装器原样生成后，仅迁移 chipcontext 的 Skill 和 MCP 服务项，保留其他设置和旧版安装目录。安装失败时恢复备份。无法确认来源或存在用户自定义修改时，保留原文件并报告冲突。[迁移说明](https://github.com/cTaoLee/ChipContext/blob/main/TRY.md#安装-skill-和-mcp)
 
 把下列命令中的变量替换为上面确定的实际值。以 APP 为工作目录，单独传入目标工程的绝对路径。确保本次运行没有继承指向其他项目的 `UV_PROJECT_ENVIRONMENT`。无需运行双击安装向导。
 
@@ -54,7 +56,7 @@ uv run --locked --python 3.13 --extra ocr chipcontext-setup --client "$CLIENT" -
 
 ### 5. 验证后报告
 
-- 分开读取 UTF-8 的 stdout 和 stderr。命令退出码须为 0。解析 stdout 的 JSON，检查 `tools`、`skill` 和 `mcp`。0.9.1 正常返回 15 个工具。
+- 分开读取 UTF-8 的 stdout 和 stderr。命令退出码须为 0。解析 stdout 的 JSON，检查 `tools`、`skill` 和 `mcp`。0.10.0a1 正常返回 17 个工具，包括 get_chip_profile 和 review_project。
 - 确认两个文件都在目标工程中且与上表一致。检查 Skill 名为 `chipcontext`，MCP 对应服务使用 APP 里的 Python 启动 `-P -m chipcontext serve`。只检查本服务，不展示整个配置。
 - 汇报客户端、安装位置、工具数量及 EDA 联动状态。自检通过代表本地服务可用。若客户端尚未加载新配置，说明需要用户按提示信任工程、重载客户端或新开会话。未看到客户端实际调用记录前，不要声称已在客户端调用成功。
 - 给出试用问题「用芯知核对 C2977777 的引脚和 3.3V 供电，按 PDF 页码引用」。无需为了安装检查去下载手册。

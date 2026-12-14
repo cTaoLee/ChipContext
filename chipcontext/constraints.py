@@ -74,7 +74,7 @@ def pin_column(table, family, count, codes, model):
         names = [
             j
             for j, v in enumerate(header)
-            if norm(v) in ("name", "pinname", "名称", "引脚名称", "symbol")
+            if norm(v) in ("name", "pinname", "padname", "名称", "引脚名称", "symbol")
         ]
         if len(names) != 1:
             continue
@@ -98,9 +98,11 @@ def pin_column(table, family, count, codes, model):
                 if (
                     not labels
                     and k == i
-                    and norm(label) in ("pin", "pinno.", "no.", "no", "number", "编号", "引脚号")
+                    and norm(label) in ("pin", "pinno.", "padno.", "no.", "no", "number", "编号", "引脚号")
                 ):
-                    labels = {package_key(m) for m in PACKAGE.findall(table["caption"])}
+                    # "SOIC 208-mil" describes body width, not a 208-pin variant.
+                    caption = re.sub(r"(?i)\b(SOIC)\s+\d+[- ]mil\b", r"\1", table["caption"])
+                    labels = {package_key(m) for m in PACKAGE.findall(caption)}
                     if not labels and re.search(
                         rf"\b{re.escape(family)}\s+package\b",
                         table["caption"],
@@ -120,7 +122,7 @@ def pin_column(table, family, count, codes, model):
             if not choices:
                 continue
             if len(choices) != 1 or not any(
-                norm(v) in ("pin", "引脚", "管脚", "pinno.", "编号", "pinname")
+                norm(v) in ("pin", "引脚", "管脚", "pinno.", "padno.", "编号", "pinname")
                 or norm(v).startswith("pinno.")
                 for row in rows[: i + 1]
                 for v in row

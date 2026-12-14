@@ -68,6 +68,17 @@ class Extraction(unittest.TestCase):
         table["rows"][2][1] = "3"
         self.assertIsNone(pin_column(table, "soic", 3, {}, "TEST123"))
 
+    def test_pad_width_is_not_pin_count(self):
+        table = {
+            **grid(),
+            "caption": "Pin Description SOIC 208-mil",
+            "rows": [["PAD NO.", "PAD NAME"], ["1", "VCC"], ["2", "GND"]],
+        }
+        self.assertIsNotNone(pin_column(table, "soic", 2, {}, "TEST123"))
+        self.assertIsNone(pin_column(table, "soic", 8, {}, "TEST123"))
+        table["caption"] = "Pin Description SOIC 208"
+        self.assertIsNone(pin_column(table, "soic", 2, {}, "TEST123"))
+
     def test_alias_provenance(self):
         table = grid()
         table["rows"][1][1] = "D, N, or PW"

@@ -64,7 +64,7 @@ def role(pin):
     return ""
 
 
-def audit(mapping, voltage, request, pending):
+def audit(mapping, voltage, request, pending, *, enet=False):
     issues = []
     checked = []
 
@@ -129,7 +129,11 @@ def audit(mapping, voltage, request, pending):
         if not nets or not role(pin):
             continue
         net = nets[number - 1]
-        if norm(net) in ("nc", "n/c", "未连接"):
+        if net is None:
+            pending.append(f"{number} 脚 {name} 的连接未知，请核实网表。")
+            continue
+        is_open = net == "" if enet else norm(net) in ("nc", "n/c", "未连接")
+        if is_open:
             issue("power.open", f"{number} 脚 {name} 标成未连接。", **loc)
             continue
         if role(pin) == "supply" and any(nets[p["pin"] - 1] == net for p in ground):

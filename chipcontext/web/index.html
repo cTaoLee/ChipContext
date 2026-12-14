@@ -173,6 +173,15 @@
       </div>
       <p id="boardInfo" role="status"></p>
       <div id="boardDelta"></div>
+      <details id="powerPanel">
+        <summary>供电风险报告</summary>
+        <p>留空先查接线和未知电压。可填写相对器件地的电压（V），仅使用已缓存手册。</p>
+        <div class="row">
+          <input id="railValues" aria-label="网络电压 JSON" placeholder='{"GND":0,"+3V3":3.3}' />
+          <button id="powerRun">检查供电</button>
+        </div>
+        <div id="powerResult" role="status"></div>
+      </details>
       <div id="boardRows"></div>
     </dialog>
     <dialog id="aiDialog" aria-labelledby="aiTitle">
@@ -184,6 +193,7 @@
       <nav id="aiTabs">
         <button data-key="setup" class="on">客户端接入</button
         ><button data-key="task">试用当前手册</button
+        ><button data-key="knowledge">芯片档案</button
         ><button data-key="inspect">器件约束</button
         ><button data-key="review">网表复核</button>
       </nav>
@@ -209,6 +219,19 @@
           >
         </div>
         <p id="aiHint"></p>
+      </div>
+      <div id="aiKnowledge" hidden>
+        <label for="aiTopic" id="aiDocument">选择主题</label>
+        <select id="aiTopic">
+          <option value="">档案目录</option>
+          <option value="overview">概述</option>
+          <option value="pinout">引脚</option>
+          <option value="power">推荐供电</option>
+          <option value="electrical">电气特性</option>
+          <option value="registers">寄存器</option>
+          <option value="application">应用电路</option>
+          <option value="layout">布局布线</option>
+        </select>
       </div>
       <form id="aiTask" hidden>
         <label for="aiQuery" id="aiPart"></label>

@@ -61,6 +61,22 @@ def pdf_path(info):
     return ROOT / (digest + ".pdf")
 
 
+def stamp(path):
+    stat = path.stat()
+    return [stat.st_size, stat.st_mtime_ns, stat.st_ino]
+
+
+def pdf_ok(info):
+    try:
+        path = pdf_path(info)
+        if "pdf_bytes" in info and path.stat().st_size != info["pdf_bytes"]:
+            return False
+        with path.open("rb") as f:
+            return f.read(5) == b"%PDF-"
+    except (KeyError, TypeError, ValueError, FileNotFoundError):
+        return False
+
+
 def cached(code):
     info = read(ROOT / (part_code(code) + ".json"))
     if not isinstance(info, dict):
@@ -71,12 +87,8 @@ def cached(code):
         pages = info["pages"]
         if not isinstance(pages, list) or not pages or not all(isinstance(p, str) for p in pages):
             return None
-        path = pdf_path(info)
-        if path.stat().st_size != info.get("pdf_bytes", path.stat().st_size):
-            return None
-        with path.open("rb") as f:
-            if f.read(5) == b"%PDF-":
-                return info
+        if pdf_ok(info):
+            return info
     except (KeyError, ValueError, FileNotFoundError):
         pass
     return None
@@ -86,6 +98,42 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def metadata(code):
+    """Keep model lookups and library listing independent of the full page texts."""
+    code = part_code(code)
+    index = ROOT / (code + ".json")
+    path = ROOT / "metadata" / index.name
+    try:
+        version = stamp(index)
+    except FileNotFoundError:
+        return None
+    info = read(path)
+    if (
+        isinstance(info, dict)
+        and info.get("index_stamp") == version
+        and all(isinstance(info.get(k), str) for k in ("model", "source", "indexed"))
+        and isinstance(info.get("page_count"), int)
+        and isinstance(info.get("sparse_pages"), list)
+        and pdf_ok(info)
+    ):
+        return info
+    doc = cached(code)
+    if not doc:
+        return None
+    info = {k: doc[k] for k in ("model", "source", "indexed", "sha256")}
+    info.update(
+        index_stamp=version,
+        page_count=len(doc["pages"]),
+        sparse_pages=[i for i, t in enumerate(doc["pages"], 1) if len(t.strip()) < 32],
+        pdf_bytes=pdf_path(doc).stat().st_size,
+    )
+    try:
+        save(path, info)
+    except OSError:
+        pass  # Inventory also works with a read-only cache.
+    return info
+
+
 def inventory(code: str = "") -> dict[str, object]:
     """Read local cached document metadata and disk usage. Never contacts a remote server."""
     paths = [ROOT / (part_code(code) + ".json")] if code else sorted(ROOT.glob("[CL]*.json"))
@@ -93,7 +141,7 @@ def inventory(code: str = "") -> dict[str, object]:
     for path in paths:
         if not CODE.fullmatch(path.stem):
             continue
-        info = cached(path.stem)
+        info = metadata(path.stem)
         if info is None:
             items.append(
                 {"code": path.stem, "status": "incomplete" if path.exists() else "missing"}
@@ -107,8 +155,8 @@ def inventory(code: str = "") -> dict[str, object]:
                 "indexed": info["indexed"],
                 "source": info["source"],
                 "ocr_pages": sorted(ocr_pages(info)),
-                "sparse_pages": [i for i, t in enumerate(info["pages"], 1) if len(t.strip()) < 32],
-                "page_count": len(info["pages"]),
+                "sparse_pages": info["sparse_pages"],
+                "page_count": info["page_count"],
                 "pdf_bytes": pdf_path(info).stat().st_size,
                 "sha256": info["sha256"],
                 "structure_pages": sorted(
